@@ -7,9 +7,9 @@
 #   1. Uptrend: SMA50 > SMA200, SMA50 rising (10 bars), SMA200 rising (20 bars), close > SMA50.
 #   2. Pullback before it: the highest high of the 30 bars before D1 is >= 5% and >= 2 ATR(14)
 #      above the 4-day low.
-#   3. Higher lows: D2-D4 lows at or above D1's low, D4 low >= D2 low.
+#   3. Higher lows: D2-D4 lows at or above D1's low (0.25 ATR tolerance), D4 low >= D2 low.
 #   4. Candles: >= 3 of 4 green, D4 green, D4 close = highest close of the 4, in the top 40% of range.
-#   5. Reclaim: D4 closes above JMA(13,40,2) and EMA8; D1 closed at or below one of them.
+#   5. Reclaim: D4 closes above JMA(13,40,2) and EMA8; D1 or the day before it closed at or below one of them.
 #   6. RSI(14): dipped <= 48 during the pullback, rising D1 -> D4, 50-65 on D4, and just crossed above
 #      its 14-day average (at or below it on D1-D3).
 #   7. Volume: quiet rebuild - 4-day average volume <= the 20-day average before it.
@@ -108,6 +108,7 @@ CFG = {
     "pullback_lookback": 30,      # the prior high = highest high of the 30 bars before the 4 days
     "min_pullback_pct" : 5.0,     # prior high at least 5% above the 4-day low ...
     "min_pullback_atr" : 2.0,     # ... and at least 2 ATR
+    "low_tol_atr"      : 0.25,    # D2-D4 lows may undercut D1's low by up to 0.25 ATR (RCL: 304.00 vs 304.95)
     "min_green"        : 3,       # at least 3 of the 4 candles green
     "min_clv"          : 0.6,     # day 4 closes in the top 40% of its range
     "rsi_min"          : 50.0,    # day 4 RSI(14) between 50 and 65
@@ -174,8 +175,8 @@ def analyze_stock(sym, df):
     low4 = l[d].min(); ph = h[i - 3 - CFG["pullback_lookback"]:i - 3].max()
     if not (ph >= low4 * (1 + CFG["min_pullback_pct"] / 100) and ph - low4 >= CFG["min_pullback_atr"] * atr[i]): return None
     FUNNEL["pullback"] += 1
-    # 3. higher lows: D2, D3, D4 lows at or above D1's low, D4 low above D2 low
-    if not (min(l[d[1]], l[d[2]], l[d[3]]) >= l[d[0]] and l[d[3]] >= l[d[1]]): return None
+    # 3. higher lows: D2-D4 lows not below D1's low (0.25 ATR tolerance, an equal low counts), D4 low >= D2 low
+    if not (min(l[d[1]], l[d[2]], l[d[3]]) >= l[d[0]] - CFG["low_tol_atr"] * atr[i] and l[d[3]] >= l[d[1]]): return None
     FUNNEL["higher_lows"] += 1
     # 4. candles: >= 3 of 4 green, D4 green, D4 close = highest close of the 4, top 40% of its range
     green = [c[k] > o[k] for k in d]
@@ -183,9 +184,9 @@ def analyze_stock(sym, df):
     if not (sum(green) >= CFG["min_green"] and green[3] and c[i] >= c[d].max() and rng > 0
             and (c[i] - l[i]) / rng >= CFG["min_clv"]): return None
     FUNNEL["candles"] += 1
-    # 5. reclaim within the 4 days: D4 closes above JMA and EMA8; D1 closed at/below one of them
+    # 5. reclaim: D4 closes above JMA and EMA8; D1 or the day before it closed at/below one of them
     jma = calc_jma(cs).values; e8 = cs.ewm(span=8, adjust=False).mean().values
-    if not (c[i] > jma[i] and c[i] > e8[i] and (c[d[0]] <= jma[d[0]] or c[d[0]] <= e8[d[0]])): return None
+    if not (c[i] > jma[i] and c[i] > e8[i] and any(c[k] <= jma[k] or c[k] <= e8[k] for k in (i - 4, d[0]))): return None
     FUNNEL["reclaim"] += 1
     # 6. RSI: dipped <= 48 in the pullback, rising D1 -> D4, 50-65 today, just crossed above its average
     rsi = wilder_rsi(cs); ra = pd.Series(rsi).rolling(CFG["rsi_avg_period"]).mean().values

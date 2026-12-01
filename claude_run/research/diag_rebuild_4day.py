@@ -6,10 +6,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 src = open(os.path.join(ROOT, "rebuild_4day_v1.py")).read()
 keep = [n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) or (isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id in ("CFG", "STAGES", "FUNNEL"))]
 g = {"np": np, "pd": pd}; exec(compile(ast.Module(keep, []), "x", "exec"), g)
-for t in (sys.argv[1:] or ["RCL", "PYPL"]):
-    df = yf.download(t, period="2y", auto_adjust=True, progress=False)
-    if isinstance(df.columns, pd.MultiIndex): df.columns = df.columns.get_level_values(0)
-    df = df.dropna()
+jobs = []
+for t in (sys.argv[1:] or ["RCL", "PYPL", "PBA"]):
+    full = yf.download(t, period="2y", auto_adjust=True, progress=False)
+    if isinstance(full.columns, pd.MultiIndex): full.columns = full.columns.get_level_values(0)
+    full = full.dropna()
+    jobs += [(t, full.iloc[:-1]), (t, full)]          # as of the previous session, then with the latest (maybe live) bar
+for t, df in jobs:
     for s in g["STAGES"]: g["FUNNEL"][s] = 0
     r = g["analyze_stock"](t, df)
     passed = [s for s in g["STAGES"] if g["FUNNEL"][s]]
