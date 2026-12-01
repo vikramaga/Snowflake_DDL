@@ -16,7 +16,7 @@
 # Bonus (score): MACD histogram rising 2 days, D4 volume up, a high-volume red bar near the low
 # (selling climax), all 4 green, risk < 6%.
 # Entry = D4 close | Stop = lowest low of the last 6 bars - 0.1 ATR (max 12%) | T1 = the prior high
-# (2R if already there) | T2 = 2R. Liquidity $5 / 200k. TradingView list "4-Day Rebuild - YYYY-MM-DD".
+# (2R if it is less than 1R away; Room_To_High_R shows the room) | T2 = 2R. Liquidity $5 / 200k. TradingView list "4-Day Rebuild - YYYY-MM-DD".
 #
 # ============================================================
 
@@ -200,7 +200,8 @@ def analyze_stock(sym, df):
     entry = float(c[i]); risk = entry - stop
     if not (risk > 0 and risk / entry * 100 <= CFG["max_risk_pct"]): return None
     FUNNEL["risk_ok"] += 1
-    t1 = float(ph) if ph > entry + 0.5 * atr[i] else entry + 2 * risk
+    room_r = (float(ph) - entry) / risk                         # room to the prior high in R
+    t1 = float(ph) if room_r >= 1.0 else entry + 2 * risk         # prior high closer than 1R -> 2R target
     macd = cs.ewm(span=12, adjust=False).mean() - cs.ewm(span=26, adjust=False).mean()
     hist = (macd - macd.ewm(span=9, adjust=False).mean()).values
     macd_turn = hist[i] > hist[i - 1] > hist[i - 2]
@@ -218,7 +219,7 @@ def analyze_stock(sym, df):
              f"pullback from {ph:.2f} ({(ph / low4 - 1) * 100:.0f}%)"]
     return {"Score": round(min(100, score)), "Price": round(entry, 2), "Entry_Price": round(entry, 2), "Stop_Loss": round(stop, 2),
             "Risk_%": round(risk / entry * 100, 2), "Target_1": round(t1, 2), "Reward_R": round(rr, 2), "Target_2R": round(entry + 2 * risk, 2),
-            "Prior_High": round(float(ph), 2), "Pullback_%": round((ph / low4 - 1) * 100, 1), "RSI": round(rsi[i], 1),
+            "Prior_High": round(float(ph), 2), "Room_To_High_R": round(room_r, 2), "Pullback_%": round((ph / low4 - 1) * 100, 1), "RSI": round(rsi[i], 1),
             "RSI_Avg": round(ra[i], 1), "Vol_4d_x": round(v4 / vavg, 2), "Vol_Up_Today": "Yes" if vol_up else "No",
             "MACD_Turning": "Yes" if macd_turn else "No", "Climax_Low": "Yes" if climax else "No", "JMA": round(jma[i], 2),
             "Signal_Date": df.index[i].strftime("%Y-%m-%d"), "Flags": " | ".join(flags)}
@@ -389,7 +390,7 @@ print("=" * 65)
 ts      = datetime.today().strftime("%Y%m%d_%H%M")
 out_dir = os.environ.get("GITHUB_WORKSPACE", os.getcwd())
 COLS = ["Ticker","Group","Score","Price","Entry_Price","Stop_Loss","Risk_%","Target_1","Reward_R","Target_2R","Prior_High",
-        "Pullback_%","RSI","RSI_Avg","Vol_4d_x","Vol_Up_Today","MACD_Turning","Climax_Low","JMA","Signal_Date","Flags"]
+        "Room_To_High_R","Pullback_%","RSI","RSI_Avg","Vol_4d_x","Vol_Up_Today","MACD_Turning","Climax_Low","JMA","Signal_Date","Flags"]
 df_out = pd.DataFrame(results) if results else pd.DataFrame(columns=COLS)
 df_out = df_out[[c for c in COLS if c in df_out.columns]].reset_index(drop=True)
 fpath = os.path.join(out_dir, f"rebuild_4day_{ts}.csv")
@@ -437,7 +438,7 @@ except Exception as e:
     TV_STATUS = f"failed ({type(e).__name__}: {e})"
 print(f"[TradingView] {TV_STATUS}")
 
-EMAIL_COLS = ["Ticker","Score","Price","Stop_Loss","Risk_%","Target_1","Reward_R","Pullback_%","RSI","Vol_4d_x","Vol_Up_Today",
+EMAIL_COLS = ["Ticker","Score","Price","Stop_Loss","Risk_%","Target_1","Reward_R","Room_To_High_R","Pullback_%","RSI","Vol_4d_x","Vol_Up_Today",
               "MACD_Turning","Climax_Low"]
 def _table(rows):
     th = "".join(f'<th style="background:#1e293b;color:#e2e8f0;padding:6px 8px;font-size:11px;white-space:nowrap">{c}</th>' for c in EMAIL_COLS)
@@ -475,7 +476,7 @@ def _send_email(rl, csv_path):
 <tr><td style="padding:16px 22px">{secs}
 <p style="font-size:11px;color:#64748b">Uptrend (SMA50 &gt; SMA200, both rising) after a 5%+ pullback. Last 4 candles: higher lows, 3+ green, today the highest close of the 4 and
 back above JMA and EMA8; RSI(14) rising from a dip &lt;= 48 to 50-65, just crossed above its average; 4-day volume at or below average (quiet rebuild).
-Entry = today's close &middot; Stop = lowest low of 6 bars - {CFG['stop_buffer_atr']:g} ATR &middot; T1 = prior high &middot; T2 = 2R.
+Entry = today's close &middot; Stop = lowest low of 6 bars - {CFG['stop_buffer_atr']:g} ATR &middot; T1 = prior high (2R if it is under 1R away; see Room_To_High_R) &middot; T2 = 2R.
 Funnel: checked {FUNNEL['tickers_checked']} &rarr; uptrend {FUNNEL['uptrend']} &rarr; pullback {FUNNEL['pullback']} &rarr; higher lows {FUNNEL['higher_lows']}
 &rarr; candles {FUNNEL['candles']} &rarr; reclaim {FUNNEL['reclaim']} &rarr; RSI {FUNNEL['rsi']} &rarr; quiet volume {FUNNEL['volume']} &rarr; risk ok {FUNNEL['risk_ok']}.
 Full results (with Quantity for a fixed max loss) attached.</p></td></tr>
