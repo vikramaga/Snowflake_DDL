@@ -1,10 +1,10 @@
-# ClaudeRunner run 47055946659
+# ClaudeRunner run 47070336111
 
 - Trigger: push (claude_run/run.txt)
-- Finished: 2026-12-03 07:19 UTC
-- Run page: https://github.com/vikramaga/Snowflake_DDL/actions/runs/47055946659
+- Finished: 2026-12-03 09:05 UTC
+- Run page: https://github.com/vikramaga/Snowflake_DDL/actions/runs/47070336111
 - Scripts: 1 — ok 1, failed 0, no result 0
 
 | Script | Exit | Results folder |
 |---|---|---|
-| claude_run/research/bt_base_breakout_variants.py | 0 | claude_run/results/47055946659/bt_base_breakout_variants/ |
+| bullish_candles_v1.py | 0 | claude_run/results/47070336111/bullish_candles_v1/ |
