@@ -8,13 +8,14 @@
 #   2. Pullback before it: the highest high of the 30 bars before D1 is >= 5% and >= 2 ATR(14)
 #      above the 4-day low.
 #   3. Higher lows: D2-D4 lows at or above D1's low (0.25 ATR tolerance), D4 low >= D2 low.
-#   4. Candles: >= 3 of 4 green, D4 green, D4 close = highest close of the 4, in the top 40% of range.
+#   4. Candles GGRG (since 3 Dec): D1 green, D2 green, D3 red, D4 green; D4 close = highest close of the 4, top 40% of range.
 #   5. Reclaim: D4 closes above JMA(13,40,2) and EMA8; D1 or the day before it closed at or below one of them.
 #   6. RSI(14): dipped <= 48 during the pullback, rising D1 -> D4, 50-65 on D4, and just crossed above
 #      its 14-day average (at or below it on D1-D3).
-#   7. Volume: quiet rebuild - 4-day average volume <= the 20-day average before it.
-# Bonus (score): MACD histogram rising 2 days, D4 volume up, a high-volume red bar near the low
-# (selling climax), all 4 green, risk < 6%.
+#   7. Volume: D2 volume > D1 volume; D3 (red) very small - <= 50% of D2's volume and <= 70% of the 20-day average;
+#      D4 volume > 2x D3's volume.
+# Bonus (score): MACD histogram rising 2 days, D4 volume >= the 20-day average, a high-volume red bar near the low
+# (selling climax), D4 volume >= 3x D3's, risk < 6%.
 # Entry = D4 close | Stop = lowest low of the last 6 bars - 0.1 ATR (max 12%) | T1 = the prior high
 # (2R if it is less than 1R away; Room_To_High_R shows the room) | T2 = 2R. Liquidity $5 / 200k. TradingView list "4-Day Rebuild - YYYY-MM-DD".
 #
@@ -109,13 +110,14 @@ CFG = {
     "min_pullback_pct" : 5.0,     # prior high at least 5% above the 4-day low ...
     "min_pullback_atr" : 2.0,     # ... and at least 2 ATR
     "low_tol_atr"      : 0.25,    # D2-D4 lows may undercut D1's low by up to 0.25 ATR (RCL: 304.00 vs 304.95)
-    "min_green"        : 3,       # at least 3 of the 4 candles green
     "min_clv"          : 0.6,     # day 4 closes in the top 40% of its range
     "rsi_min"          : 50.0,    # day 4 RSI(14) between 50 and 65
     "rsi_max"          : 65.0,
     "rsi_reset_max"    : 48.0,    # RSI dipped to <= 48 during the pullback (last 15 bars)
     "rsi_avg_period"   : 14,
-    "vol_quiet_max"    : 1.0,     # 4-day average volume <= 1.0x the 20-day average (quiet rebuild)
+    "d3_vol_max_vs_d2" : 0.5,     # D3 (red) volume <= 50% of D2 volume ...
+    "d3_vol_max_vs_avg": 0.7,     # ... and <= 70% of the 20-day average (very small selling)
+    "d4_vol_min_vs_d3" : 2.0,     # D4 (green) volume > 2x D3 volume
     "stop_lookback"    : 6,       # stop under the lowest low of the last 6 bars (covers the swing low)
     "stop_buffer_atr"  : 0.1,
     "max_risk_pct"     : 12.0,
@@ -178,10 +180,10 @@ def analyze_stock(sym, df):
     # 3. higher lows: D2-D4 lows not below D1's low (0.25 ATR tolerance, an equal low counts), D4 low >= D2 low
     if not (min(l[d[1]], l[d[2]], l[d[3]]) >= l[d[0]] - CFG["low_tol_atr"] * atr[i] and l[d[3]] >= l[d[1]]): return None
     FUNNEL["higher_lows"] += 1
-    # 4. candles: >= 3 of 4 green, D4 green, D4 close = highest close of the 4, top 40% of its range
-    green = [c[k] > o[k] for k in d]
+    # 4. candles GGRG: green, green, red, green; D4 close = highest close of the 4, top 40% of its range
+    green = [c[k] > o[k] for k in d]; red3 = c[d[2]] < o[d[2]]
     rng = h[i] - l[i]
-    if not (sum(green) >= CFG["min_green"] and green[3] and c[i] >= c[d].max() and rng > 0
+    if not (green[0] and green[1] and red3 and green[3] and c[i] >= c[d].max() and rng > 0
             and (c[i] - l[i]) / rng >= CFG["min_clv"]): return None
     FUNNEL["candles"] += 1
     # 5. reclaim: D4 closes above JMA and EMA8; D1 or the day before it closed at/below one of them
@@ -193,9 +195,11 @@ def analyze_stock(sym, df):
     if not (rsi[i - 15:i - 2].min() <= CFG["rsi_reset_max"] and rsi[i] > rsi[d[0]] and CFG["rsi_min"] <= rsi[i] <= CFG["rsi_max"]
             and rsi[i] > ra[i] and any(rsi[k] <= ra[k] for k in d[:3])): return None
     FUNNEL["rsi"] += 1
-    # 7. volume: quiet rebuild (4-day average volume <= 20-day average before it)
-    vavg = float(np.mean(v[i - 23:i - 3])); v4 = float(np.mean(v[d]))
-    if not (vavg > 0 and v4 <= CFG["vol_quiet_max"] * vavg): return None
+    # 7. volume: rising on the two greens, very small on the red, D4 more than 2x the red's
+    vavg = float(np.mean(v[i - 23:i - 3]))
+    v1, v2, v3, v4d = v[d[0]], v[d[1]], v[d[2]], v[d[3]]
+    if not (vavg > 0 and v3 > 0 and v2 > v1 and v3 <= CFG["d3_vol_max_vs_d2"] * v2 and v3 <= CFG["d3_vol_max_vs_avg"] * vavg
+            and v4d > CFG["d4_vol_min_vs_d3"] * v3): return None
     FUNNEL["volume"] += 1
     stop = float(l[i - CFG["stop_lookback"] + 1:i + 1].min()) - CFG["stop_buffer_atr"] * atr[i]
     entry = float(c[i]); risk = entry - stop
@@ -206,22 +210,22 @@ def analyze_stock(sym, df):
     macd = cs.ewm(span=12, adjust=False).mean() - cs.ewm(span=26, adjust=False).mean()
     hist = (macd - macd.ewm(span=9, adjust=False).mean()).values
     macd_turn = hist[i] > hist[i - 1] > hist[i - 2]
-    vol_up = v[i] > v[i - 1]
+    vol_up = v4d >= vavg                                     # D4 volume at or above the 20-day average
     # selling climax at the swing low: a red bar >= 1.3x average volume in the 10 bars before today
     climax = any(c[k] < o[k] and v[k] >= 1.3 * vavg for k in range(i - 10, i))
     rr = (t1 - entry) / risk
     score = 50 + (10 if macd_turn else 0) + (10 if vol_up else 0) + (10 if climax else 0) + min(10, rr * 4) \
-            + (5 if sum(green) == 4 else 0) + (5 if risk / entry < 0.06 else 0)
-    flags = [f"{sum(green)}/4 green, higher lows, close at the top of the 4 days",
+            + (5 if v4d >= 3 * v3 else 0) + (5 if risk / entry < 0.06 else 0)
+    flags = [f"GGRG, higher lows, close at the top of the 4 days",
+             f"volume D1 {v1 / vavg:.2f}x -> D2 {v2 / vavg:.2f}x -> red D3 {v3 / vavg:.2f}x -> D4 {v4d / vavg:.2f}x ({v4d / v3:.1f}x the red)",
              f"RSI {rsi[d[0]]:.0f} -> {rsi[i]:.0f}, crossed its average ({ra[i]:.1f})",
-             f"4-day volume {v4 / vavg:.2f}x the 20-day average" + (", up today" if vol_up else ""),
              "MACD histogram rising 2 days" if macd_turn else "MACD histogram not yet rising",
              "high-volume red bar near the low (selling climax)" if climax else "no volume climax at the low",
              f"pullback from {ph:.2f} ({(ph / low4 - 1) * 100:.0f}%)"]
     return {"Score": round(min(100, score)), "Price": round(entry, 2), "Entry_Price": round(entry, 2), "Stop_Loss": round(stop, 2),
             "Risk_%": round(risk / entry * 100, 2), "Target_1": round(t1, 2), "Reward_R": round(rr, 2), "Target_2R": round(entry + 2 * risk, 2),
             "Prior_High": round(float(ph), 2), "Room_To_High_R": round(room_r, 2), "Pullback_%": round((ph / low4 - 1) * 100, 1), "RSI": round(rsi[i], 1),
-            "RSI_Avg": round(ra[i], 1), "Vol_4d_x": round(v4 / vavg, 2), "Vol_Up_Today": "Yes" if vol_up else "No",
+            "RSI_Avg": round(ra[i], 1), "D3_Vol_x": round(v3 / vavg, 2), "D4_vs_D3_Vol": round(v4d / v3, 2), "D4_Vol_x": round(v4d / vavg, 2), "D4_Vol_Above_Avg": "Yes" if vol_up else "No",
             "MACD_Turning": "Yes" if macd_turn else "No", "Climax_Low": "Yes" if climax else "No", "JMA": round(jma[i], 2),
             "Signal_Date": df.index[i].strftime("%Y-%m-%d"), "Flags": " | ".join(flags)}
 
@@ -376,13 +380,13 @@ for sym in tqdm(list(daily_map.keys()), desc="Checking pattern", unit="stk"):
     except Exception: pass
 
 results.sort(key=lambda x: -x["Score"])
-GROUPS = [("Volume confirming (up today or climax at the low)", lambda r: r["Vol_Up_Today"] == "Yes" or r["Climax_Low"] == "Yes"), ("Quiet rebuild", lambda r: True)]
+GROUPS = [("Strong D4 volume (>= 20-day average) or climax at the low", lambda r: r["D4_Vol_Above_Avg"] == "Yes" or r["Climax_Low"] == "Yes"), ("GGRG volume pattern only", lambda r: True)]
 for r in results:
     r["Group"] = next(g for g, f in GROUPS if f(r))
 fc = FUNNEL
 print(f"\n{'=' * 65}\n  SCAN COMPLETE - {len(results)} matches from {got_daily} tickers with data")
 print(f"  checked {fc['tickers_checked']} -> uptrend {fc['uptrend']} -> pullback {fc['pullback']} -> higher lows {fc['higher_lows']}"
-      f" -> candles {fc['candles']} -> JMA/EMA8 reclaim {fc['reclaim']} -> RSI {fc['rsi']} -> quiet volume {fc['volume']} -> risk <= {CFG['max_risk_pct']:g}% {fc['risk_ok']}")
+      f" -> candles {fc['candles']} -> JMA/EMA8 reclaim {fc['reclaim']} -> RSI {fc['rsi']} -> GGRG volume {fc['volume']} -> risk <= {CFG['max_risk_pct']:g}% {fc['risk_ok']}")
 for g, _ in GROUPS:
     names = [r["Ticker"] for r in results if r["Group"] == g]
     print(f"  {g}: {len(names)}  {', '.join(names[:60])}")
@@ -391,7 +395,7 @@ print("=" * 65)
 ts      = datetime.today().strftime("%Y%m%d_%H%M")
 out_dir = os.environ.get("GITHUB_WORKSPACE", os.getcwd())
 COLS = ["Ticker","Group","Score","Price","Entry_Price","Stop_Loss","Risk_%","Target_1","Reward_R","Target_2R","Prior_High",
-        "Room_To_High_R","Pullback_%","RSI","RSI_Avg","Vol_4d_x","Vol_Up_Today","MACD_Turning","Climax_Low","JMA","Signal_Date","Flags"]
+        "Room_To_High_R","Pullback_%","RSI","RSI_Avg","D3_Vol_x","D4_vs_D3_Vol","D4_Vol_x","D4_Vol_Above_Avg","MACD_Turning","Climax_Low","JMA","Signal_Date","Flags"]
 df_out = pd.DataFrame(results) if results else pd.DataFrame(columns=COLS)
 df_out = df_out[[c for c in COLS if c in df_out.columns]].reset_index(drop=True)
 fpath = os.path.join(out_dir, f"rebuild_4day_{ts}.csv")
@@ -439,8 +443,8 @@ except Exception as e:
     TV_STATUS = f"failed ({type(e).__name__}: {e})"
 print(f"[TradingView] {TV_STATUS}")
 
-EMAIL_COLS = ["Ticker","Score","Price","Stop_Loss","Risk_%","Target_1","Reward_R","Room_To_High_R","Pullback_%","RSI","Vol_4d_x","Vol_Up_Today",
-              "MACD_Turning","Climax_Low"]
+EMAIL_COLS = ["Ticker","Score","Price","Stop_Loss","Risk_%","Target_1","Reward_R","Room_To_High_R","Pullback_%","RSI","D3_Vol_x","D4_vs_D3_Vol",
+              "D4_Vol_x","Climax_Low"]
 def _table(rows):
     th = "".join(f'<th style="background:#1e293b;color:#e2e8f0;padding:6px 8px;font-size:11px;white-space:nowrap">{c}</th>' for c in EMAIL_COLS)
     body = ""
@@ -475,11 +479,12 @@ def _send_email(rl, csv_path):
 <p style="margin:6px 0 0;color:#94a3b8;font-size:12px">{datetime.today().strftime('%Y-%m-%d %H:%M UTC')} &middot; {len(rl)} matches
 &middot; TradingView: {TV_STATUS}</p></td></tr>
 <tr><td style="padding:16px 22px">{secs}
-<p style="font-size:11px;color:#64748b">Uptrend (SMA50 &gt; SMA200, both rising) after a 5%+ pullback. Last 4 candles: higher lows, 3+ green, today the highest close of the 4 and
-back above JMA and EMA8; RSI(14) rising from a dip &lt;= 48 to 50-65, just crossed above its average; 4-day volume at or below average (quiet rebuild).
+<p style="font-size:11px;color:#64748b">Uptrend (SMA50 &gt; SMA200, both rising) after a 5%+ pullback. Last 4 candles GGRG with higher lows: volume rising on the two greens, the red on very small volume
+(&lt;= 50% of the 2nd green, &lt;= 70% of average), today green on more than 2x the red's volume, the highest close of the 4 and back above JMA and EMA8;
+RSI(14) rising from a dip &lt;= 48 to 50-65, just crossed above its average.
 Entry = today's close &middot; Stop = lowest low of 6 bars - {CFG['stop_buffer_atr']:g} ATR &middot; T1 = prior high (2R if it is under 1R away; see Room_To_High_R) &middot; T2 = 2R.
 Funnel: checked {FUNNEL['tickers_checked']} &rarr; uptrend {FUNNEL['uptrend']} &rarr; pullback {FUNNEL['pullback']} &rarr; higher lows {FUNNEL['higher_lows']}
-&rarr; candles {FUNNEL['candles']} &rarr; reclaim {FUNNEL['reclaim']} &rarr; RSI {FUNNEL['rsi']} &rarr; quiet volume {FUNNEL['volume']} &rarr; risk ok {FUNNEL['risk_ok']}.
+&rarr; candles {FUNNEL['candles']} &rarr; reclaim {FUNNEL['reclaim']} &rarr; RSI {FUNNEL['rsi']} &rarr; GGRG volume {FUNNEL['volume']} &rarr; risk ok {FUNNEL['risk_ok']}.
 Full results (with Quantity for a fixed max loss) attached.</p></td></tr>
 <tr><td style="background:#f8fafc;padding:10px;text-align:center;color:#94a3b8;font-size:10px">Not financial advice &middot; Auto-generated by GitHub Actions</td></tr>
 </table></td></tr></table></body></html>"""
