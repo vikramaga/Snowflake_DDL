@@ -6,8 +6,8 @@
 # D1..D4 = the last 4 candles, D4 = the latest:
 #   1. Uptrend: SMA50 > SMA200, SMA50 rising (10 bars), SMA200 rising (20 bars), close > SMA50.
 #   2. Candles GGRG: D1 green, D2 green, D3 red, D4 green; D4 close = highest close of the 4, top 40% of range.
-#   3. Volume: D2 volume > D1 volume; D3 (red) very small - <= 50% of D2's volume and <= 70% of the 20-day average;
-#      D4 volume > 2x D3's volume.
+#   3. Volume: D2 volume > D1 volume; D3 (red) small - <= 70% of D2's volume and <= 70% of the 20-day average;
+#      D4 volume > 1.5x D3's volume (loosened 3 Dec from 50% / 2x).
 # Shown, not required: pullback from the prior 30-bar high, RSI(14) and its average, JMA.
 # Bonus (score): MACD histogram rising 2 days, D4 volume >= the 20-day average, a high-volume red bar near the low
 # (selling climax), D4 volume >= 3x D3's, risk < 6%.
@@ -104,9 +104,9 @@ CFG = {
     "pullback_lookback": 30,      # the prior high = highest high of the 30 bars before the 4 days (target, shown)
     "min_clv"          : 0.6,     # day 4 closes in the top 40% of its range
     "rsi_avg_period"   : 14,      # RSI average (shown only)
-    "d3_vol_max_vs_d2" : 0.5,     # D3 (red) volume <= 50% of D2 volume ...
-    "d3_vol_max_vs_avg": 0.7,     # ... and <= 70% of the 20-day average (very small selling)
-    "d4_vol_min_vs_d3" : 2.0,     # D4 (green) volume > 2x D3 volume
+    "d3_vol_max_vs_d2" : 0.7,     # D3 (red) volume <= 70% of D2 volume ... (was 50%)
+    "d3_vol_max_vs_avg": 0.7,     # ... and <= 70% of the 20-day average (small selling)
+    "d4_vol_min_vs_d3" : 1.5,     # D4 (green) volume > 1.5x D3 volume (was 2x)
     "stop_lookback"    : 6,       # stop under the lowest low of the last 6 bars (covers the swing low)
     "stop_buffer_atr"  : 0.1,
     "max_risk_pct"     : 12.0,
@@ -170,7 +170,7 @@ def analyze_stock(sym, df):
     if not (green[0] and green[1] and red3 and green[3] and c[i] >= c[d].max() and rng > 0
             and (c[i] - l[i]) / rng >= CFG["min_clv"]): return None
     FUNNEL["candles"] += 1
-    # 3. volume: rising on the two greens, very small on the red, D4 more than 2x the red's
+    # 3. volume: rising on the two greens, small on the red, D4 more than 1.5x the red's
     vavg = float(np.mean(v[i - 23:i - 3]))
     v1, v2, v3, v4d = v[d[0]], v[d[1]], v[d[2]], v[d[3]]
     if not (vavg > 0 and v3 > 0 and v2 > v1 and v3 <= CFG["d3_vol_max_vs_d2"] * v2 and v3 <= CFG["d3_vol_max_vs_avg"] * vavg
@@ -455,8 +455,8 @@ def _send_email(rl, csv_path):
 <p style="margin:6px 0 0;color:#94a3b8;font-size:12px">{datetime.today().strftime('%Y-%m-%d %H:%M UTC')} &middot; {len(rl)} matches
 &middot; TradingView: {TV_STATUS}</p></td></tr>
 <tr><td style="padding:16px 22px">{secs}
-<p style="font-size:11px;color:#64748b">Uptrend (SMA50 &gt; SMA200, both rising, close above SMA50). Last 4 candles GGRG: volume rising on the two greens, the red on very small volume
-(&lt;= 50% of the 2nd green, &lt;= 70% of average), today green on more than 2x the red's volume and the highest close of the 4.
+<p style="font-size:11px;color:#64748b">Uptrend (SMA50 &gt; SMA200, both rising, close above SMA50). Last 4 candles GGRG: volume rising on the two greens, the red on small volume
+(&lt;= 70% of the 2nd green, &lt;= 70% of average), today green on more than 1.5x the red's volume and the highest close of the 4.
 Entry = today's close &middot; Stop = lowest low of 6 bars - {CFG['stop_buffer_atr']:g} ATR &middot; T1 = prior high (2R if it is under 1R away; see Room_To_High_R) &middot; T2 = 2R.
 Funnel: checked {FUNNEL['tickers_checked']} &rarr; uptrend {FUNNEL['uptrend']} &rarr; GGRG candles {FUNNEL['candles']} &rarr; GGRG volume {FUNNEL['volume']} &rarr; risk ok {FUNNEL['risk_ok']}.
 Full results (with Quantity for a fixed max loss) attached.</p></td></tr>
