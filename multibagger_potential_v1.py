@@ -17,7 +17,13 @@
 #                 growth theme in the business description (AI, data center, memory, optical, power, ...)
 #     Size 10     smaller companies have more room to multiply ($0.3-5B best, none above $60B)
 #     Penalty     offering / dilution / lawsuit headlines -5 each
-#   Gate: latest-quarter revenue growth >= 20%, or analysts' next-year revenue growth >= 25%; market cap <= $100B.
+#   Gate: latest-quarter revenue growth >= 20%, or analysts' next-year revenue growth >= 25%; next-year revenue estimate
+#     not below +10% (drops one-off spikes: milestone payments, cyclical peaks); market cap <= $100B.
+#   List B "Fallen leaders" (added 5 Dec after the first run missed ALAB, SNDK, CRDO, CLS, LITE - all 35-70% below their
+#     highs in the AI/memory pullback): stocks that at least doubled from their 1-year low to their 52-week high and are now
+#     25-75% below that high. The 150 biggest prior runs get the same fundamentals check; listed only with Growth >= 20 and
+#     Earnings >= 10 points. Momentum points are replaced by turn points: close > EMA21 (8), EMA21 rising (4), RSI(14) > 50 (4),
+#     close > SMA50 (4). Groups: turning up (turn points >= 12) / still basing.
 # Runs on the Saturday scheduled run (fundamentals change slowly) and on any manual run.
 # Entry = last close | Stop = higher of close - 3 ATR(14) and SMA50 - 0.5 ATR (max 20%) | T1 = analyst mean target
 # (2R if lower) | T2 = 2R. TradingView list "Multibagger Watch - YYYY-MM-DD".
@@ -121,6 +127,13 @@ CFG = {
     "min_rev_growth"   : 20.0,        # gate: latest-quarter revenue growth % ...
     "min_next_yr_growth": 25.0,       # ... or analysts' next-year revenue growth %
     "max_mcap_b"       : 100.0,
+    "min_next_yr_floor": 10.0,        # gate: next-year revenue estimate (when known) not below +10%
+    "fallen_min_run"   : 2.0,         # list B: 52-week high >= 2x the 1-year low ...
+    "fallen_off_min"   : 25.0,        # ... and the close 25-75% below that high
+    "fallen_off_max"   : 75.0,
+    "fallen_max"       : 150,
+    "fallen_min_growth_pts": 20,
+    "fallen_min_earn_pts"  : 10,
     "strong_score"     : 70,
     "show_min_score"   : 50,
     "max_risk_pct"     : 20.0,
@@ -129,7 +142,8 @@ CFG = {
     "batch_size"       : 50,
     "batch_sleep"      : 1.5,
 }
-STAGES = ["tickers_checked", "liquid", "stage2_trend", "near_high", "rs_top", "fundamentals_read", "growth_gate", "listed"]
+STAGES = ["tickers_checked", "liquid", "stage2_trend", "near_high", "rs_top", "fundamentals_read", "growth_gate", "listed",
+          "fallen_pool", "fallen_read", "fallen_listed"]
 FUNNEL = {k: 0 for k in STAGES}
 THEMES = {
     "AI / data center": r"artificial intelligence|\bai\b|data cent|hyperscal|accelerat|gpu|inference",
@@ -293,6 +307,31 @@ def stage1(sym, df):
     return {"Ticker": sym, "Price": float(c[i]), "ret126": r126, "ret63": r63, "Off_High_%": off, "Dollar_Vol_M": dv / 1e6,
             "atr": atr, "sma50": float(s50[i]), "Signal_Date": df.index[i].strftime("%Y-%m-%d")}
 
+def stage1_fallen(sym, df):
+    """List B: a prior leader (doubled within the year) now 25-75% below its 52-week high."""
+    if df is None or len(df) < CFG["min_bars"]: return None
+    h, l, c, v = (df[k].values.astype(float) for k in ("High", "Low", "Close", "Volume"))
+    i = len(df) - 1
+    if c[i] < CFG["min_price"] or float(np.mean(v[-20:])) < CFG["min_avg_volume"]: return None
+    dv = float(np.mean(c[-20:] * v[-20:]))
+    if dv < CFG["min_dollar_vol"]: return None
+    k_hi = len(h) - 252 + int(np.argmax(h[-252:])) if len(h) >= 252 else int(np.argmax(h))
+    hi52 = float(h[k_hi]); lo = float(np.min(l[max(0, len(l) - 252):k_hi + 1]))
+    if lo <= 0 or hi52 / lo < CFG["fallen_min_run"]: return None
+    off = (1 - c[i] / hi52) * 100
+    if not (CFG["fallen_off_min"] <= off <= CFG["fallen_off_max"]): return None
+    cs = pd.Series(c)
+    e21 = cs.ewm(span=21, adjust=False).mean().values; s50 = cs.rolling(50).mean().values
+    d = cs.diff(); up = d.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean(); dn = (-d.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+    rsi = float((100 - 100 / (1 + up / dn.replace(0, np.nan))).fillna(100).iloc[-1])
+    turn = (8 if c[i] > e21[i] else 0) + (4 if e21[i] > e21[i - 5] else 0) + (4 if rsi > 50 else 0) + (4 if c[i] > s50[i] else 0)
+    pc = np.concatenate([[np.nan], c[:-1]])
+    tr = np.nanmax(np.vstack([h - l, np.abs(h - pc), np.abs(l - pc)]), axis=0)
+    atr = float(pd.Series(tr).rolling(CFG["atr_period"]).mean().iloc[-1])
+    return {"Ticker": sym, "Price": float(c[i]), "ret126": c[i] / c[max(0, i - 126)] - 1, "ret63": c[i] / c[i - 63] - 1, "Off_High_%": off,
+            "Dollar_Vol_M": dv / 1e6, "atr": atr, "sma50": float(min(s50[i], e21[i])), "Signal_Date": df.index[i].strftime("%Y-%m-%d"),
+            "mode": "fallen", "turn_pts": turn, "run_x": hi52 / lo, "rsi": rsi, "rs_pct": 0.0}
+
 def _num(x):
     try:
         x = float(x)
@@ -372,6 +411,7 @@ def score_fundamentals(s1, f):
     g0, g1, ny = f.get("rev_g0", np.nan), f.get("rev_g1", np.nan), f.get("next_yr_g", np.nan)
     mcap_b = f.get("mcap_b", np.nan)
     gate = ((np.isfinite(g0) and g0 >= CFG["min_rev_growth"]) or (np.isfinite(ny) and ny >= CFG["min_next_yr_growth"])) \
+           and not (np.isfinite(ny) and ny < CFG["min_next_yr_floor"]) \
            and not (np.isfinite(mcap_b) and mcap_b > CFG["max_mcap_b"])
     # growth 35
     gr = 0
@@ -390,6 +430,9 @@ def score_fundamentals(s1, f):
     # momentum 20
     rs = s1.get("rs_pct", 0); off = s1["Off_High_%"]
     mo = (12 if rs >= 95 else 9 if rs >= 90 else 6 if rs >= 80 else 0) + (8 if off <= 10 else 5 if off <= 20 else 2)
+    if s1.get("mode") == "fallen":
+        mo = s1.get("turn_pts", 0)
+        notes.append(f"{s1['run_x']:.1f}x run to the 52w high, now {off:.0f}% below it" + (", turning up" if mo >= 12 else ""))
     # demand 15
     de = min(8, 4 * f.get("contracts", 0)) + min(4, 2 * max(0, f.get("net_up", 0))) + (3 if f.get("themes") else 0)
     if f.get("contracts"): notes.append(f"{f['contracts']} contract/order headline(s) in 30 days")
@@ -425,7 +468,8 @@ def stage2(s1):
 
 def build_row(s1, f, score, parts, notes):
     entry = s1["Price"]; a = s1["atr"]
-    stop = max(entry - 3 * a, s1["sma50"] - 0.5 * a)
+    stop = entry - 3 * a
+    if s1["sma50"] - 0.5 * a < entry: stop = max(stop, s1["sma50"] - 0.5 * a)
     stop = max(stop, entry * (1 - CFG["max_risk_pct"] / 100))
     risk = max(entry - stop, 0.01)
     tgt = f.get("target", np.nan)
@@ -443,6 +487,8 @@ def build_row(s1, f, score, parts, notes):
             "RS_Pct": round(s1.get("rs_pct", 0)), "Ret_6m_%": round(s1["ret126"] * 100, 1), "Off_High_%": round(s1["Off_High_%"], 1),
             "Dollar_Vol_M": round(s1["Dollar_Vol_M"], 1), "Growth_Pts": parts["Growth"], "Earnings_Pts": parts["Earnings"],
             "Momentum_Pts": parts["Momentum"], "Demand_Pts": parts["Demand"], "Size_Pts": parts["Size"],
+            "List": "B Fallen leader" if s1.get("mode") == "fallen" else "A Leader",
+            "Turn_Pts": s1.get("turn_pts"), "Prior_Run_x": round(s1["run_x"], 2) if s1.get("run_x") else None,
             "Signal_Date": s1["Signal_Date"], "Headline": " | ".join(f.get("heads", [])), "Flags": " | ".join(notes)}
 
 # -- Main scan
@@ -461,9 +507,11 @@ s1_rows, daily_map = [], {}
 for k in tqdm(range(0, len(TICKERS), CFG["batch_size"]), desc="Daily fetch", unit="batch"):
     daily_map.update(download_daily(TICKERS[k:k + CFG["batch_size"]], CFG["history_days"]))
     time.sleep(CFG["batch_sleep"])
-all_ret = []
+all_ret, fallen = [], []
 for sym, df in daily_map.items():
     try:
+        fb = stage1_fallen(sym, df)
+        if fb: fallen.append(fb)
         r = stage1(sym, df)
         if df is not None and len(df) > 130:
             cc = df["Close"].values.astype(float); all_ret.append(cc[-1] / cc[-127] - 1)
@@ -477,22 +525,33 @@ s1_rows = [r for r in s1_rows if r["rs_pct"] >= CFG["min_rs_pct"]]
 FUNNEL["rs_top"] = len(s1_rows)
 s1_rows.sort(key=lambda r: -r["ret126"])
 s1_rows = s1_rows[:CFG["stage2_max"]]
-print(f"  Stage 1: {len(daily_map)} with data -> {len(s1_rows)} go to stage 2")
+_lead = {r["Ticker"] for r in s1_rows}
+fallen = [r for r in fallen if r["Ticker"] not in _lead]
+FUNNEL["fallen_pool"] = len(fallen)
+fallen.sort(key=lambda r: -r["run_x"])
+fallen = fallen[:CFG["fallen_max"]]
+print(f"  Stage 1: {len(daily_map)} with data -> {len(s1_rows)} leaders + {len(fallen)} fallen leaders go to stage 2")
 
 print("=" * 65)
 print("  STEP 4  STAGE 2 - FUNDAMENTALS, ESTIMATES, NEWS")
 print("=" * 65)
 results, t0 = [], time.time()
-for s1 in tqdm(s1_rows, desc="Fundamentals", unit="stk"):
+for s1 in tqdm(s1_rows + fallen, desc="Fundamentals", unit="stk"):
     if time.time() - t0 > CFG["time_budget_s"]:
-        print(f"  time budget reached after {FUNNEL['fundamentals_read']} stocks"); break
+        print(f"  time budget reached after {FUNNEL['fundamentals_read'] + FUNNEL['fallen_read']} stocks"); break
+    fb = s1.get("mode") == "fallen"
     try:
         f = stage2(s1)
     except Exception as e:
         if FUNNEL["fundamentals_read"] < 3: print(f"  {s1['Ticker']}: fundamentals failed ({type(e).__name__}: {e})")
         continue
-    FUNNEL["fundamentals_read"] += 1
     score, parts, notes, gate = score_fundamentals(s1, f)
+    if fb:
+        FUNNEL["fallen_read"] += 1
+        if not (gate and parts["Growth"] >= CFG["fallen_min_growth_pts"] and parts["Earnings"] >= CFG["fallen_min_earn_pts"]): continue
+        FUNNEL["fallen_listed"] += 1
+        results.append(build_row(s1, f, score, parts, notes)); time.sleep(0.3); continue
+    FUNNEL["fundamentals_read"] += 1
     if not gate: continue
     FUNNEL["growth_gate"] += 1
     if score < CFG["show_min_score"]: continue
@@ -501,8 +560,10 @@ for s1 in tqdm(s1_rows, desc="Fundamentals", unit="stk"):
     time.sleep(0.3)
 
 results.sort(key=lambda x: -x["Score"])
-GROUPS = [(f"Strong potential (score >= {CFG['strong_score']})", lambda r: r["Score"] >= CFG["strong_score"]),
-          (f"Watch (score {CFG['show_min_score']}-{CFG['strong_score'] - 1})", lambda r: True)]
+GROUPS = [(f"A. Leaders - strong potential (score >= {CFG['strong_score']})", lambda r: r["List"] == "A Leader" and r["Score"] >= CFG["strong_score"]),
+          (f"A. Leaders - watch (score {CFG['show_min_score']}-{CFG['strong_score'] - 1})", lambda r: r["List"] == "A Leader"),
+          ("B. Fallen leaders, strong fundamentals - turning up", lambda r: (r.get("Turn_Pts") or 0) >= 12),
+          ("B. Fallen leaders, strong fundamentals - still basing", lambda r: True)]
 for r in results:
     r["Group"] = next(g for g, fn in GROUPS if fn(r))
 fc = FUNNEL
@@ -510,6 +571,7 @@ got_daily = len(daily_map)
 print(f"\n{'=' * 65}\n  SCAN COMPLETE - {len(results)} candidates from {got_daily} tickers with data")
 print(f"  checked {fc['tickers_checked']} -> liquid {fc['liquid']} -> SMA50 > SMA200 uptrend {fc['stage2_trend']} -> near 52w high {fc['near_high']}"
       f" -> top-20% RS {fc['rs_top']} -> fundamentals read {fc['fundamentals_read']} -> growth gate {fc['growth_gate']} -> score >= {CFG['show_min_score']} {fc['listed']}")
+print(f"  fallen leaders: pool {fc['fallen_pool']} -> fundamentals read {fc['fallen_read']} -> strong growth + earnings {fc['fallen_listed']}")
 for g, _ in GROUPS:
     names = [r["Ticker"] for r in results if r["Group"] == g]
     print(f"  {g}: {len(names)}  {', '.join(names[:60])}")
@@ -517,7 +579,7 @@ print("=" * 65)
 
 ts      = datetime.today().strftime("%Y%m%d_%H%M")
 out_dir = os.environ.get("GITHUB_WORKSPACE", os.getcwd())
-COLS = ["Ticker","Group","Score","Name","Industry","Themes","Price","Entry_Price","Stop_Loss","Risk_%","Target_1","Reward_R","Target_2R",
+COLS = ["Ticker","Group","List","Score","Turn_Pts","Prior_Run_x","Name","Industry","Themes","Price","Entry_Price","Stop_Loss","Risk_%","Target_1","Reward_R","Target_2R",
         "Mcap_B","Rev_Growth_%","Prev_Q_Rev_Growth_%","Next_Yr_Rev_Est_%","EPS_Est_Rev_90d_%","Earnings_Growth_%","Gross_Margin_%",
         "Op_Margin_%","Contract_News","Net_Upgrades","Analyst_Target","Analyst_Upside_%","RS_Pct","Ret_6m_%","Off_High_%","Dollar_Vol_M",
         "Growth_Pts","Earnings_Pts","Momentum_Pts","Demand_Pts","Size_Pts","Signal_Date","Headline","Flags"]
@@ -566,7 +628,7 @@ except Exception as e:
     TV_STATUS = f"failed ({type(e).__name__}: {e})"
 print(f"[TradingView] {TV_STATUS}")
 
-EMAIL_COLS = ["Ticker","Score","Name","Themes","Price","Mcap_B","Rev_Growth_%","Prev_Q_Rev_Growth_%","Next_Yr_Rev_Est_%","EPS_Est_Rev_90d_%",
+EMAIL_COLS = ["Ticker","Score","Name","Themes","Price","Mcap_B","Turn_Pts","Rev_Growth_%","Prev_Q_Rev_Growth_%","Next_Yr_Rev_Est_%","EPS_Est_Rev_90d_%",
               "Gross_Margin_%","Contract_News","Analyst_Upside_%","RS_Pct","Off_High_%","Stop_Loss"]
 def _table(rows):
     th = "".join(f'<th style="background:#1e293b;color:#e2e8f0;padding:6px 8px;font-size:11px;white-space:nowrap">{c}</th>' for c in EMAIL_COLS)
@@ -605,9 +667,12 @@ def _send_email(rl, csv_path):
 <p style="font-size:11px;color:#64748b">Stage 1: liquid (&gt;= $10M/day), close &gt; SMA50 &gt; SMA200 with SMA200 rising, within 30% of the 52-week high, 6-month return in the top 20% of all stocks.
 Stage 2 score: Growth 35 (revenue growth, acceleration, next-year estimate) + Earnings 20 (EPS estimates raised, earnings growth, margins)
 + Momentum 20 + Demand 15 (contract/order headlines, upgrades, growth theme) + Size 10 (smaller = more room). Gate: revenue growth &gt;= 20% or next-year estimate &gt;= 25%.
-Stop = higher of close - 3 ATR and SMA50 - 0.5 ATR (max 20%) &middot; T1 = analyst mean target. Ranks traits past multibaggers had; it does not predict which will become one.
+List B (fallen leaders): doubled within the year, now 25-75% below the high, still strong growth and earnings estimates; turn points = above EMA21, EMA21 rising, RSI &gt; 50, above SMA50.
+Next-year revenue estimate must be &gt;= +10% (drops one-off spikes). Stop = higher of close - 3 ATR and SMA50 (or EMA21) - 0.5 ATR (max 20%) &middot; T1 = analyst mean target.
+Ranks traits past multibaggers had; it does not predict which will become one.
 Funnel: checked {FUNNEL['tickers_checked']} &rarr; liquid {FUNNEL['liquid']} &rarr; uptrend {FUNNEL['stage2_trend']} &rarr; near high {FUNNEL['near_high']}
 &rarr; top-20% RS {FUNNEL['rs_top']} &rarr; fundamentals read {FUNNEL['fundamentals_read']} &rarr; growth gate {FUNNEL['growth_gate']} &rarr; listed {FUNNEL['listed']}.
+Fallen leaders: pool {FUNNEL['fallen_pool']} &rarr; read {FUNNEL['fallen_read']} &rarr; listed {FUNNEL['fallen_listed']}.
 Full results (with Quantity for a fixed max loss) attached.</p></td></tr>
 <tr><td style="background:#f8fafc;padding:10px;text-align:center;color:#94a3b8;font-size:10px">Not financial advice &middot; Auto-generated by GitHub Actions</td></tr>
 </table></td></tr></table></body></html>"""

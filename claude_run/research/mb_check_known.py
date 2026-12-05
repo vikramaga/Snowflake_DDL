@@ -21,7 +21,10 @@ for t in KNOWN:
         s1 = g["stage1"](t, df)
         c = df["Close"].values.astype(float)
         ret126 = c[-1] / c[-127] - 1
-        if s1 is None:
+        fb = g["stage1_fallen"](t, df) if s1 is None else None
+        if fb is not None:
+            s1, st1 = fb, f"fallen leader ({fb['run_x']:.1f}x run, turn points {fb['turn_pts']})"
+        elif s1 is None:
             hi = float(df["High"].values[-252:].max()); sma50 = float(pd.Series(c).rolling(50).mean().iloc[-1])
             a = float((df["High"] - df["Low"]).rolling(14).mean().iloc[-1])
             s1 = {"Ticker": t, "Price": float(c[-1]), "ret126": ret126, "ret63": c[-1] / c[-64] - 1, "Off_High_%": (1 - c[-1] / hi) * 100,
@@ -29,7 +32,7 @@ for t in KNOWN:
             st1 = "fails stage 1"
         else:
             st1 = "passes stage 1"
-        s1["rs_pct"] = 95 if ret126 > spy126 + 0.3 else 85 if ret126 > spy126 + 0.1 else 50
+        if s1.get("mode") != "fallen": s1["rs_pct"] = 95 if ret126 > spy126 + 0.3 else 85 if ret126 > spy126 + 0.1 else 50
         f = g["stage2"](s1)
         sc, parts, notes, gate = g["score_fundamentals"](s1, f)
         rows.append((t, sc, gate, st1, round(ret126 * 100), round(s1["Off_High_%"], 1), parts, f.get("rev_g0"), f.get("next_yr_g"), f.get("eps_rev90"), f.get("mcap_b"), notes))
