@@ -1,0 +1,1798 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+✅  Dependencies installed
+✅  yfinance 1.8.0  |  numpy 2.4.6  |  [Script/CI]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EMAIL CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ GMAIL_USER  : vikr***.com
+  ✅ GMAIL_PASS  : ****************  (16 chars)
+  ✅ EMAIL_TO    : vikramaga24@gmail.com
+  ✅ Email will be sent after scan
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 1  DATA CHECK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ AAPL: daily 378 bars ($332.67, 2026-12-14)
+  ✅ MSFT: daily 378 bars ($428.19, 2026-12-14)
+  ✅ NVDA: daily 378 bars ($123.62, 2026-12-14)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 2  FETCH TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ nasdaqlisted      : +3140 → 3140
+  ✅ otherlisted       : +2251 → 5391
+  ✅ NASDAQ API        : +1148 → 6539
+  ✅ Static fallback   : +  10 → 6549
+
+  🎯 Total: 6549 tickers
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 3  SCANNING 6549 TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Fetching daily bars (single download per ticker)
+  Pattern: A green → B sweeps above A's high but closes below A's close
+  → C closes above B's high and is green
+
+Daily fetch:   0%|          | 0/6549 [00:00<?]$AACPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ABLVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['AACPW', 'AACIW', 'ABLVW', 'AACOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AACPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ABLVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ABLVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   1%|          | 50/6549 [00:02<05:20]$ADACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ACONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ACAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['ADACW', 'ACONW', 'ACAAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ACAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ACAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ACONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ACONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ADACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ADACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   2%|▏         | 100/6549 [00:05<06:37]$ADSEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AENTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AEAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['ADSEW', 'AENTW', 'AEAQW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ADSEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ADSEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AEAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AEAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AENTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AENTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   2%|▏         | 150/6549 [00:09<06:56]$AGLTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AFRIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AESPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AESPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AERTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['AGLTW', 'AFRIW', 'AESPW', 'AESPR', 'AERTW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AERTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AERTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AESPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AESPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AESPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AESPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AFRIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AFRIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AGLTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AGLTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   3%|▎         | 200/6549 [00:13<07:16]$AIRJW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AISPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIIOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['AIRJW', 'AIMDW', 'AISPW', 'AIIOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIIOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIIOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIRJW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AIRJW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AISPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AISPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   4%|▍         | 250/6549 [00:16<07:17]$ALFUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALPXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALPXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALOVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['ALFUW', 'ALPXR', 'ALPXW', 'ALOVW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALFUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALFUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALOVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALOVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALPXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALPXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALPXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALPXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   5%|▍         | 300/6549 [00:20<07:15]$AMODW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALVOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['AMODW', 'ALVOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALVOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ALVOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AMODW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AMODW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   5%|▌         | 350/6549 [00:23<07:11]$APACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ANNAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ANGHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['APACR', 'ANNAW', 'ANGHW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ANGHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ANGHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ANNAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ANNAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   6%|▌         | 400/6549 [00:27<07:07]$APLMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APMCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APXTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARCIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APURR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+6 Failed downloads:
+['APLMW', 'APMCR', 'APXTW', 'ARCIW', 'ARCLW', 'APURR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APLMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APLMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APMCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APMCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APURR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APURR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APXTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$APXTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARCIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARCIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   7%|▋         | 450/6549 [00:30<07:13]$ARTCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASBPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['ARTCW', 'ASBPW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARTCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ARTCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASBPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASBPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   8%|▊         | 500/6549 [00:34<07:11]$ASPSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASPSZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATLQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATLQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['ASPSW', 'ASPSZ', 'ATLQW', 'ATEST', 'ATLQR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASPSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASPSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASPSZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ASPSZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATLQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATLQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATLQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ATLQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:   8%|▊         | 550/6549 [00:37<06:58]Daily fetch:   9%|▉         | 600/6549 [00:41<06:47]$BACCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BAERW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AXINR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['BACCR', 'BAERW', 'AXINR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AXINR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$AXINR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BACCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BACCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BAERW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BAERW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  10%|▉         | 650/6549 [00:44<06:37]$BCGWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['BCGWW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCGWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCGWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  11%|█         | 700/6549 [00:47<06:44]$BENFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BEAGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCTXZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BDCIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCTXL: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BDMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BETRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+7 Failed downloads:
+['BENFW', 'BEAGR', 'BCTXZ', 'BDCIW', 'BCTXL', 'BDMDW', 'BETRW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCTXL: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCTXL: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCTXZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BCTXZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BDCIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BDCIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BDMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BDMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BEAGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BEAGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BENFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BENFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BETRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BETRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  11%|█▏        | 750/6549 [00:51<06:38]$BIDWR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BHAVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIAFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BGLWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BFRGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['BIDWR', 'BHAVR', 'BIAFW', 'BGLWW', 'BFRGW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BFRGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BFRGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BGLWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BGLWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BHAVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BHAVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIAFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIAFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIDWR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIDWR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  12%|█▏        | 800/6549 [00:55<06:45]$BLRKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIOTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIVIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['BLRKW', 'BIOTW', 'BIVIW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIOTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIOTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIVIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BIVIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLRKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLRKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  13%|█▎        | 850/6549 [00:58<06:29]$BNAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNCWZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLZRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLUWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNCWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['BNAIW', 'BNCWZ', 'BLZRW', 'BLUWW', 'BNCWW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLUWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLUWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLZRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BLZRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNCWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNCWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNCWZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BNCWZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  14%|█▎        | 900/6549 [01:01<06:24]$BREZR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BRLSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BRKHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BPACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['BREZR', 'BRLSW', 'BRKHW', 'BPACR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BPACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BPACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BREZR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BREZR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BRKHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BRKHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BRLSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BRLSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  15%|█▍        | 950/6549 [01:05<06:37]$BSAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['BSAAR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BSAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BSAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  15%|█▌        | 1000/6549 [01:08<06:27]$BZAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['BZAIW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BZAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$BZAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  16%|█▌        | 1050/6549 [01:12<06:12]$CAPNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAQUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['CAPNR', 'CAQUW', 'CAIIW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAPNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAPNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAQUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CAQUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  17%|█▋        | 1100/6549 [01:15<06:24]$CCAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CBX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CBO: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CCCTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['CCAQW', 'CBX', 'CBO', 'CCCTW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CBO: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CBO: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CBX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CBX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CCAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CCAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CCCTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CCCTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  18%|█▊        | 1150/6549 [01:19<06:14]$CDTTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CDIOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['CDTTW', 'CDIOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CDIOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CDIOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CDTTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CDTTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  18%|█▊        | 1200/6549 [01:22<06:01]$CHECW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+$CHPGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+$CHARR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CFLT: possibly delisted; no timezone found
+
+4 Failed downloads:
+['CHECW', 'CHPGR', 'CHARR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+['CFLT']: possibly delisted; no timezone found
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+$CFLT: possibly delisted; no timezone found
+$CFLT: possibly delisted; no timezone found
+$CHARR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CHARR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CHECW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CHECW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CHPGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CHPGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  19%|█▉        | 1250/6549 [01:25<06:04]Daily fetch:  20%|█▉        | 1300/6549 [01:29<05:57]$CLSKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['CLSKW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CLSKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CLSKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  21%|██        | 1350/6549 [01:32<05:43]$COCHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CNCKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['COCHW', 'CNCKW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CNCKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CNCKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$COCHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$COCHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  21%|██▏       | 1400/6549 [01:35<05:34]$CRACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CORZZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRANR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRAQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CORZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$COOTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+7 Failed downloads:
+['CRACR', 'CRACW', 'CORZZ', 'CRANR', 'CRAQR', 'CORZW', 'COOTW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$COOTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$COOTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CORZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CORZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CORZZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CORZZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRANR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRANR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRAQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRAQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  22%|██▏       | 1450/6549 [01:38<05:33]$CSHRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRMLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRGOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['CSHRW', 'CRMLW', 'CRGOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRGOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRGOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRMLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CRMLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CSHRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CSHRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  23%|██▎       | 1500/6549 [01:41<05:25]$CTAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CUBWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['CTAAR', 'CUBWW', 'CTEST']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CTAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CTAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CUBWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CUBWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  24%|██▎       | 1550/6549 [01:45<05:34]$CXAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CYCUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CXIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['CXAIW', 'CYCUW', 'CXIIW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CXAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CXAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CXIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CXIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CYCUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$CYCUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  24%|██▍       | 1600/6549 [01:48<05:32]$DAAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DBCAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAVEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAICW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['DAAQW', 'DBCAW', 'DAVEW', 'DAICW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAICW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAICW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAVEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DAVEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DBCAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DBCAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  25%|██▌       | 1650/6549 [01:52<05:23]$DJTWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFSCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFLIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFNSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['DJTWW', 'DFSCW', 'DFLIW', 'DFNSW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFLIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFLIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFNSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFNSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFSCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DFSCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DJTWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DJTWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  26%|██▌       | 1700/6549 [01:55<05:24]$DMAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DMIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['DMAAR', 'DMIIR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DMAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DMAAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DMIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DMIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  27%|██▋       | 1750/6549 [01:58<05:14]$DRTSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DTSQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DSYWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DRDBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DSACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['DRTSW', 'DTSQR', 'DSYWW', 'DRDBW', 'DSACW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DRDBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DRDBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DRTSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DRTSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DSACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DSACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DSYWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DSYWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DTSQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DTSQR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  27%|██▋       | 1800/6549 [02:02<05:15]$EA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EDBLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DYORW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ECXWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['EA', 'EDBLW', 'DYORW', 'ECXWW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DYORW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$DYORW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ECXWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ECXWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EDBLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EDBLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  28%|██▊       | 1850/6549 [02:05<05:12]$EGHAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['EGHAR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EGHAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EGHAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  29%|██▉       | 1900/6549 [02:08<05:04]$ELRYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EMISR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ENGNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ENRDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['ELRYW', 'EMISR', 'ENGNW', 'ENRDW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ELRYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ELRYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EMISR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EMISR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ENGNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ENGNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ENRDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ENRDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  30%|██▉       | 1950/6549 [02:12<05:09]$ERNAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['ERNAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ERNAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ERNAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  31%|███       | 2000/6549 [02:15<05:05]$ESLAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EUDAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EURKR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['ESLAW', 'EUDAW', 'EURKR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ESLAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ESLAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EUDAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EUDAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EURKR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EURKR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  31%|███▏      | 2050/6549 [02:18<05:02]$EVRLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FACWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EXAS: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EWAVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FACTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EVOXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+6 Failed downloads:
+['EVRLW', 'FACWW', 'EXAS', 'EWAVR', 'FACTW', 'EVOXW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EVOXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EVOXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EVRLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EVRLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EWAVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EWAVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EXAS: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$EXAS: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FACTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FACTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FACWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FACWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  32%|███▏      | 2100/6549 [02:22<05:02]$FBYDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FDGXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FDMMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['FBYDW', 'FDGXW', 'FDMMW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FBYDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FBYDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FDGXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FDGXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FDMMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FDMMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  33%|███▎      | 2150/6549 [02:25<05:04]$FERAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FGIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FGIWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['FERAR', 'FGIIW', 'FGIWW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FERAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FERAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FGIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FGIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FGIWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FGIWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  34%|███▎      | 2200/6549 [02:29<04:57]$FMACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FJDIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FLDDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FIGXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['FMACR', 'FJDIW', 'FLDDW', 'FIGXW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FIGXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FIGXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FJDIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FJDIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FLDDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FLDDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FMACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FMACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  34%|███▍      | 2250/6549 [02:32<04:56]$FOXXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FMSTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['FOXXW', 'FMSTW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FMSTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FMSTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FOXXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FOXXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  35%|███▌      | 2300/6549 [02:36<04:52]$FSHPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FTHAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['FSHPR', 'FTHAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FSHPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FSHPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FTHAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FTHAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  36%|███▌      | 2350/6549 [02:39<04:45]$FVNNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FUFUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FXACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FWACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FWACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['FVNNR', 'FUFUW', 'FXACW', 'FWACW', 'FWACR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FUFUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FUFUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FVNNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FVNNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FWACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FWACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FWACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FWACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FXACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$FXACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  37%|███▋      | 2400/6549 [02:43<04:54]$GCGRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['GCGRW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GCGRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GCGRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  37%|███▋      | 2450/6549 [02:46<04:49]$GIBOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GFUZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIWWR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GGROW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['GIBOW', 'GFUZW', 'GIWWR', 'GGROW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GFUZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GFUZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GGROW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GGROW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIBOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIBOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIWWR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIWWR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  38%|███▊      | 2500/6549 [02:50<04:49]$GLNDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIXXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['GLNDW', 'GIXXR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIXXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GIXXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GLNDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GLNDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  39%|███▉      | 2550/6549 [02:53<04:38]$GPACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GRMLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GPATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['GPACW', 'GRMLW', 'GPATW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GPACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GPACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GPATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GPATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GRMLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GRMLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  40%|███▉      | 2600/6549 [02:57<04:29]$GTENW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTERW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTERR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GRRRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GSRVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GSHRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+6 Failed downloads:
+['GTENW', 'GTERW', 'GTERR', 'GRRRW', 'GSRVR', 'GSHRW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GRRRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GRRRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GSHRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GSHRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GSRVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GSRVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTENW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTENW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTERR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTERR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTERW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GTERW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  40%|████      | 2650/6549 [03:00<04:23]$HACQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HAVAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GUACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['HACQW', 'HAVAR', 'GUACW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GUACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$GUACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HACQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HACQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HAVAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HAVAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  41%|████      | 2700/6549 [03:04<04:27]$HCMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HDRNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCICR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['HCMAW', 'HCACR', 'HDRNW', 'HCICR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCICR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCICR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HCMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HDRNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HDRNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  42%|████▏     | 2750/6549 [03:07<04:22]$HOLOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['HOLOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HOLOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HOLOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  43%|████▎     | 2800/6549 [03:10<04:14]$HOVRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HPAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HSCSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['HOVRW', 'HPAIW', 'HSCSW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HOVRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HOVRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HPAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HPAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HSCSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HSCSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  44%|████▎     | 2850/6549 [03:14<04:12]$HUBCZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IACQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HVMCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HTZWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HUBCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+6 Failed downloads:
+['HUBCZ', 'IACQW', 'IACOW', 'HVMCW', 'HTZWW', 'HUBCW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HTZWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HTZWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HUBCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HUBCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HUBCZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HUBCZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HVMCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$HVMCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IACQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IACQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  44%|████▍     | 2900/6549 [03:17<04:16]$ICUCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IDACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IBACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IEAGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['ICUCW', 'IDACW', 'IBACR', 'IEAGR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IBACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IBACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ICUCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ICUCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IDACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IDACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IEAGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IEAGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  45%|████▌     | 2950/6549 [03:21<04:15]$IMSRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ILLUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IGZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['IMSRW', 'ILLUW', 'IGZ']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IGZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IGZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ILLUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ILLUW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IMSRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IMSRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  46%|████▌     | 3000/6549 [03:24<04:08]$INACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['INACR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$INACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$INACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  47%|████▋     | 3050/6549 [03:28<03:55]$IPVVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IQMXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IRHOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['IPVVW', 'IQMXW', 'IRHOR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IPVVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IPVVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IQMXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IQMXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IRHOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IRHOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  47%|████▋     | 3100/6549 [03:31<03:56]$IVDAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ITHAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['IVDAW', 'ITHAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ITHAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ITHAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IVDAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$IVDAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  48%|████▊     | 3150/6549 [03:35<03:57]Daily fetch:  49%|████▉     | 3200/6549 [03:38<03:51]$KBONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KCHVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KEYYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KFIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['KBONW', 'KCHVR', 'KEYYW', 'KFIIR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KBONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KBONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KCHVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KCHVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KEYYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KEYYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KFIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KFIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  50%|████▉     | 3250/6549 [03:42<03:50]$KITTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KIDZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['KITTW', 'KIDZW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KIDZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KIDZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KITTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KITTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  50%|█████     | 3300/6549 [03:45<03:44]$KTWOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KYIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KRAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['KTWOR', 'KYIVW', 'KRAQW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KRAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KRAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KTWOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KTWOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KYIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$KYIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  51%|█████     | 3350/6549 [03:48<03:36]$LATAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LCCCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LCFYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['LATAW', 'LCCCR', 'LCFYW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LATAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LATAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LCCCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LCCCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LCFYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LCFYW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  52%|█████▏    | 3400/6549 [03:52<03:32]$LIMNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LFACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['LIMNW', 'LFACW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LFACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LFACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LIMNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LIMNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  53%|█████▎    | 3450/6549 [03:55<03:25]$LPAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LNZAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LOTWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LKSPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['LPAAW', 'LNZAW', 'LOTWW', 'LKSPR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LKSPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LKSPR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LNZAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LNZAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LOTWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LOTWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LPAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LPAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  53%|█████▎    | 3500/6549 [03:58<03:22]$LPBBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LPCVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LTGRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['LPBBW', 'LPCVW', 'LTGRW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LPBBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LPBBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LPCVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LPCVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LTGRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LTGRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  54%|█████▍    | 3550/6549 [04:01<03:17]$LWACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['LWACW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LWACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$LWACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  55%|█████▍    | 3600/6549 [04:05<03:12]$MDAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MCAHR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MCGAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MBVIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['MDAIW', 'MCAHR', 'MCGAW', 'MBVIW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MBVIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MBVIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MCAHR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MCAHR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MCGAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MCGAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MDAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MDAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  56%|█████▌    | 3650/6549 [04:08<03:14]$MDCXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MESHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MEVOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MFICL: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['MDCXW', 'MESHW', 'MEVOW', 'MFICL']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MDCXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MDCXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MESHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MESHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MEVOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MEVOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MFICL: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MFICL: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  56%|█████▋    | 3700/6549 [04:12<03:14]$MKDWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MKLYR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['MKDWW', 'MKLYR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MKDWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MKDWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MKLYR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MKLYR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  57%|█████▋    | 3750/6549 [04:15<03:09]$MMTXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MLAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['MMTXW', 'MLAAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MLAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MLAAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MMTXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MMTXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  58%|█████▊    | 3800/6549 [04:18<03:04]$MOBBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MOBXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MSAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MRNOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['MOBBW', 'MOBXW', 'MSAIW', 'MRNOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MOBBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MOBBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MOBXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MOBXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MRNOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MRNOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MSAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MSAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  59%|█████▉    | 3850/6549 [04:22<03:04]$MTEKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['MTEKW', 'MTEST']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MTEKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MTEKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  60%|█████▉    | 3900/6549 [04:25<03:00]$MYXXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MYXXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MUZEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['MYXXW', 'MYXXR', 'MUZEW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MUZEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MUZEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MYXXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MYXXR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MYXXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$MYXXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  60%|██████    | 3950/6549 [04:29<03:00]$NCOOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NBRGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCOOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NANOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCPLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['NCOOR', 'NBRGR', 'NCOOW', 'NANOW', 'NCPLW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NANOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NANOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NBRGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NBRGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCOOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCOOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCOOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCOOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCPLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NCPLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  61%|██████    | 4000/6549 [04:32<02:57]$NEXRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NEOVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['NEXRW', 'NEOVW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NEOVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NEOVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NEXRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NEXRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  62%|██████▏   | 4050/6549 [04:36<02:50]$NHIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NIOBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NMPAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NIVFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['NHIVW', 'NIOBW', 'NMPAR', 'NIVFW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NHIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NHIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NIOBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NIOBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NIVFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NIVFW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NMPAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NMPAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  63%|██████▎   | 4100/6549 [04:39<02:50]$NOEMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NOEMR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NPACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['NOEMW', 'NOEMR', 'NPACW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NOEMR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NOEMR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NOEMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NOEMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NPACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NPACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  63%|██████▎   | 4150/6549 [04:42<02:41]$NRSNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NUAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NUCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['NRSNW', 'NTEST', 'NUAIW', 'NUCLW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NRSNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NRSNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NUAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NUAIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NUCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NUCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  64%|██████▍   | 4200/6549 [04:46<02:44]$NXATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NWCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NXGLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['NXATW', 'NWCLW', 'NXGLW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NWCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NWCLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NXATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NXATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NXGLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$NXGLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  65%|██████▍   | 4250/6549 [04:49<02:35]$OBAWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OCLTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OACCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OCSAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OABIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['OBAWW', 'OCLTW', 'OACCW', 'OCSAW', 'OABIW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OABIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OABIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OACCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OACCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OBAWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OBAWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OCLTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OCLTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OCSAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OCSAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  66%|██████▌   | 4300/6549 [04:53<02:36]$OIOWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OHACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OGGWZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OIMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['OIOWW', 'OHACR', 'OGGWZ', 'OIMAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OGGWZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OGGWZ: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OHACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OHACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OIMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OIMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OIOWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OIOWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  66%|██████▋   | 4350/6549 [04:56<02:33]$ONCHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OPTXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONFOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['ONCHW', 'ONMDW', 'OPTXW', 'ONFOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONCHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONCHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONFOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONFOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ONMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OPTXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OPTXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  67%|██████▋   | 4400/6549 [05:00<02:27]$ORIQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OXBRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['ORIQW', 'OXBRW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ORIQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ORIQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OXBRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$OXBRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  68%|██████▊   | 4450/6549 [05:03<02:23]$PALOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PACHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PAACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PARAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['PALOW', 'PACHW', 'PAACW', 'PARAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PAACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PAACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PACHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PACHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PALOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PALOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PARAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PARAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  69%|██████▊   | 4500/6549 [05:07<02:22]$PCAPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PCTTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PBMWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['PCAPW', 'PCTTW', 'PBMWW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PBMWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PBMWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PCAPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PCAPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PCTTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PCTTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  69%|██████▉   | 4550/6549 [05:10<02:17]$PECEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PECER: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PGACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['PECEW', 'PECER', 'PGACR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PECER: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PECER: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PECEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PECEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PGACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PGACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  70%|███████   | 4600/6549 [05:14<02:15]$PLMKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PGYWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PLCIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['PLMKW', 'PGYWW', 'PLCIR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PGYWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PGYWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PLCIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PLCIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PLMKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PLMKW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  71%|███████   | 4650/6549 [05:17<02:10]$PONOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$POLEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PMTRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['PONOR', 'POLEW', 'PMTRW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PMTRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PMTRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$POLEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$POLEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PONOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PONOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  72%|███████▏  | 4700/6549 [05:20<02:05]$PRENW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['PRENW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PRENW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PRENW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  73%|███████▎  | 4750/6549 [05:24<02:00]$PSTG: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTORW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['PSTG', 'PTEST', 'PTORW', 'PTACW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PSTG: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PSTG: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTORW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$PTORW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  73%|███████▎  | 4800/6549 [05:27<01:58]$QADRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QSEAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QRVO: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['QADRW', 'QSEAR', 'QRVO']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QADRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QADRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QRVO: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QRVO: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QSEAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QSEAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  74%|███████▍  | 4850/6549 [05:31<01:56]$QUMSR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RANGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RAINW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['QUMSR', 'RANGR', 'RAINW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QUMSR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$QUMSR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RAINW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RAINW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RANGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RANGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  75%|███████▍  | 4900/6549 [05:34<01:51]$RDZNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDAGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['RDZNW', 'RDACR', 'RDAGW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDAGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDAGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDZNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RDZNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  76%|███████▌  | 4950/6549 [05:37<01:46]$RFAMR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RGTIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RFAIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RIBBR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$REVBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['RFAMR', 'RGTIW', 'RFAIR', 'RIBBR', 'REVBW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$REVBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$REVBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RFAIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RFAIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RFAMR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RFAMR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RGTIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RGTIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RIBBR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RIBBR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  76%|███████▋  | 5000/6549 [05:41<01:43]$RMSGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RMCOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['RMSGW', 'RMCOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RMCOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RMCOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RMSGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RMSGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  77%|███████▋  | 5050/6549 [05:44<01:44]$RREVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ROKU: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RUMBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['RREVW', 'ROKU', 'RUMBW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ROKU: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ROKU: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RREVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RREVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RUMBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RUMBW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  78%|███████▊  | 5100/6549 [05:48<01:40]$SAAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RVMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RVSNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RZLVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['SAAQW', 'RVMDW', 'RVSNW', 'RZLVW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RVMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RVMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RVSNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RVSNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RZLVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$RZLVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SAAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SAAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  79%|███████▊  | 5150/6549 [05:51<01:38]$SBFMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SBCWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SAIHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCAGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SATLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['SBFMW', 'SBCWW', 'SAIHW', 'SCAGW', 'SATLW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SAIHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SAIHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SATLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SATLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SBCWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SBCWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SBFMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SBFMW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCAGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCAGW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  79%|███████▉  | 5200/6549 [05:55<01:35]$SCQCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SDHIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCPQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCLXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SDAWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+7 Failed downloads:
+['SCQCW', 'SDHIR', 'SCPQW', 'SCATW', 'SCIIR', 'SCLXW', 'SDAWW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCATW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCIIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCLXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCLXW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCPQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCPQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCQCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SCQCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SDAWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SDAWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SDHIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SDHIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  80%|████████  | 5250/6549 [05:59<01:33]Daily fetch:  81%|████████  | 5300/6549 [06:02<01:27]$SHMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SIMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SKYAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SHOTR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['SHMDW', 'SIMAW', 'SKYAW', 'SHOTR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SHMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SHMDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SHOTR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SHOTR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SIMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SIMAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SKYAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SKYAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  82%|████████▏ | 5350/6549 [06:05<01:23]$SLXNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SLTE: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SMAR: possibly delisted; no timezone found
+
+3 Failed downloads:
+['SLXNW', 'SLTE']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+['SMAR']: possibly delisted; no timezone found
+$SLTE: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SLTE: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SLXNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SLXNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SMAR: possibly delisted; no timezone found
+$SMAR: possibly delisted; no timezone found
+Daily fetch:  82%|████████▏ | 5400/6549 [06:09<01:18]$SMXWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SOCAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['SMXWW', 'SOCAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SMXWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SMXWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SOCAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SOCAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  83%|████████▎ | 5450/6549 [06:12<01:13]$SPEGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SPWRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SOUNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SQFTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SORNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['SPEGR', 'SPWRW', 'SOUNW', 'SQFTW', 'SORNW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SORNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SORNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SOUNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SOUNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SPEGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SPEGR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SPWRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SPWRW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SQFTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SQFTW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  84%|████████▍ | 5500/6549 [06:15<01:09]$SSACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSEAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['SSACR', 'SSACW', 'SSEAR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSACR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSEAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SSEAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  85%|████████▍ | 5550/6549 [06:18<01:06]$SUMAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['SUMAR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SUMAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SUMAR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  86%|████████▌ | 5600/6549 [06:22<01:02]$SWVLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVREW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVCCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SXTPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+7 Failed downloads:
+['SWVLW', 'SVAQW', 'SVA', 'SVREW', 'SVIVW', 'SVCCW', 'SXTPW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVAQW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVCCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVCCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVREW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SVREW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SWVLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SWVLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SXTPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SXTPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  86%|████████▋ | 5650/6549 [06:25<01:01]$TACHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TAVIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SZZLR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['TACHW', 'TAVIR', 'SZZLR', 'TACOW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SZZLR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$SZZLR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TACHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TACHW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TACOW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TAVIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TAVIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  87%|████████▋ | 5700/6549 [06:29<00:58]$TDACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TDWDR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['TDACW', 'TDWDR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TDACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TDACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TDWDR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TDWDR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  88%|████████▊ | 5750/6549 [06:32<00:53]$TLNCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$THEOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['TLNCW', 'THEOR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$THEOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$THEOR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TLNCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TLNCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  89%|████████▊ | 5800/6549 [06:35<00:50]$TMTSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TNONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['TMTSW', 'TNONW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TMTSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TMTSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TNONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TNONW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  89%|████████▉ | 5850/6549 [06:39<00:47]$TRGSR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['TRGSR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TRGSR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TRGSR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  90%|█████████ | 5900/6549 [06:42<00:43]$TWLVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVGNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVAIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+5 Failed downloads:
+['TWLVR', 'TVIVW', 'TVGNW', 'TVACW', 'TVAIR']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVACW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVAIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVAIR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVGNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVGNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TVIVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TWLVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$TWLVR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  91%|█████████ | 5950/6549 [06:46<00:40]Daily fetch:  92%|█████████▏| 6000/6549 [06:49<00:36]Daily fetch:  92%|█████████▏| 6050/6549 [06:52<00:32]$UYSCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VEEAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['UYSCR', 'VEEAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$UYSCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$UYSCR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VEEAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VEEAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  93%|█████████▎| 6100/6549 [06:55<00:29]$VLOSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VGASW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VHCPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+3 Failed downloads:
+['VLOSW', 'VGASW', 'VHCPW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VGASW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VGASW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VHCPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VHCPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VLOSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VLOSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  94%|█████████▍| 6150/6549 [06:58<00:25]$VNMEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VRXAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['VNMEW', 'VRXAW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VNMEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VNMEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VRXAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VRXAW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  95%|█████████▍| 6200/6549 [07:02<00:22]$VWAVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['VWAVW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VWAVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$VWAVW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  95%|█████████▌| 6250/6549 [07:05<00:19]$WENNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+1 Failed download:
+['WENNW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WENNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WENNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  96%|█████████▌| 6300/6549 [07:08<00:16]$WLDSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WLIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+2 Failed downloads:
+['WLDSW', 'WLIIW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WLDSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WLDSW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WLIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WLIIW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  97%|█████████▋| 6350/6549 [07:12<00:13]$XBPEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WTGUR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WSTNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XCBEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['XBPEW', 'WTGUR', 'WSTNR', 'XCBEW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WSTNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WSTNR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WTGUR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$WTGUR: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XBPEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XBPEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XCBEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XCBEW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  98%|█████████▊| 6400/6549 [07:15<00:10]$XRPNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XLABW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XRXDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XSLLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+4 Failed downloads:
+['XRPNW', 'XLABW', 'XRXDW', 'XSLLW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XLABW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XLABW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XRPNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XRPNW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XRXDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XRXDW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XSLLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$XSLLW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch:  98%|█████████▊| 6450/6549 [07:19<00:06]$ZBZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZBZX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZCZZT: possibly delisted; no timezone found
+$YDESW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$YICCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+6 Failed downloads:
+['ZBZZT', 'ZBZX', 'YDESW', 'YICCW', 'ZAZZT']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+['ZCZZT']: possibly delisted; no timezone found
+$YDESW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$YDESW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$YICCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$YICCW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZBZX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZBZX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZCZZT: possibly delisted; no timezone found
+$ZCZZT: possibly delisted; no timezone found
+Daily fetch:  99%|█████████▉| 6500/6549 [07:22<00:03]$ZXZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZEOWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZOOZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZZZTX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZEXIT: possibly delisted; no timezone found
+$ZVV: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZIEXT: possibly delisted; no timezone found
+$ZZZTA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZXIET: possibly delisted; no timezone found
+$ZJZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZVZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZWZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZKPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+
+14 Failed downloads:
+['ZXZZT', 'ZEOWW', 'ZOOZW', 'ZZZTX', 'ZVV', 'ZZZTA', 'ZJZZT', 'ZTEST', 'ZVZZT', 'ZWZZT', 'ZKPW']: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+['ZEXIT', 'ZIEXT', 'ZXIET']: possibly delisted; no timezone found
+$ZEOWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZEOWW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZEXIT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZJZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZJZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZKPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZKPW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZOOZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZOOZW: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZTEST: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZVV: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZVV: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZVZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZVZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZWZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZWZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZXIET: possibly delisted; no timezone found
+$ZXIET: possibly delisted; no timezone found
+$ZXZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZXZZT: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZZZTA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZZZTA: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZZZTX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+$ZZZTX: possibly delisted; no price data found  (1d 2025-06-13 -> 2026-12-15)
+Daily fetch: 100%|██████████| 6549/6549 [07:26<00:00]Daily fetch: 100%|██████████| 6549/6549 [07:27<00:00]
+
+  Daily data : 5615/6549 tickers
+
+Checking sweep breakout:   0%|          | 0/5615 [00:00<?, ?stk/s]Checking sweep breakout:  14%|█▍        | 791/5615 [00:00<00:00, 7901.44stk/s]Checking sweep breakout:  28%|██▊       | 1594/5615 [00:00<00:00, 7976.53stk/s]Checking sweep breakout:  43%|████▎     | 2392/5615 [00:00<00:00, 5935.01stk/s]Checking sweep breakout:  57%|█████▋    | 3198/5615 [00:00<00:00, 6625.39stk/s]Checking sweep breakout:  72%|███████▏  | 4030/5615 [00:00<00:00, 7160.84stk/s]Checking sweep breakout:  86%|████████▌ | 4833/5615 [00:00<00:00, 7427.61stk/s]Checking sweep breakout: 100%|██████████| 5615/5615 [00:00<00:00, 7249.07stk/s]
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📊  LIVE MATCHES  —  each stock printed the moment it passes all 5 steps
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker    Price       Score    Entry_Price   Stop_Loss    B_High      Breakout_%   Signal_Date  
+  ─────────────────────────────────────────────────────────────────────────────────────────────
+  ARLP      $22.79      46       $22.79        $22.20       $22.70      0.4          2026-12-14   
+  CWT       $51.02      49       $51.02        $50.32       $50.87      0.3          2026-12-14   
+  MMS       $65.08      60       $65.08        $62.93       $64.78      0.5          2026-12-14   
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SCAN COMPLETE
+  Tickers scanned : 6549
+  Daily data      : 5615
+  ✅ Matches       : 3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🔍 FUNNEL — where ticker-days were filtered out
+  (tallied across every liquid ticker's last 1 trading day(s))
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker-days checked                          : 2395
+  Step 1 — candle A green                      : 309
+  Step 2 — + candle B high above A's high      : 200
+  Step 3 — + candle B closed below A's close   : 77
+  Step 4 — + candle C closed above B's high    : 4
+  Step 5 — + candle C green                    : 3  (= full pattern)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+  ║                              Daily Liquidity Sweep Breakout   2026-12-15   3 matches                            ║
+  ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+  ┌────────┬────────┬───────┬─────────────┬───────────┬────────┬────────┬────────────┬────────────────┬─────────────┐
+  │ Ticker │ Price  │ Score │ Entry_Price │ Stop_Loss │ Risk_% │ B_High │ Breakout_% │ Vol_vs_20d_Avg │ Signal_Date │
+  ├────────┼────────┼───────┼─────────────┼───────────┼────────┼────────┼────────────┼────────────────┼─────────────┤
+  │  MMS   │ $65.08 │   60  │    $65.08   │   $62.93  │  3.3%  │ $64.78 │   +0.5%    │     x1.09      │  2026-12-14 │
+  ├────────┼────────┼───────┼─────────────┼───────────┼────────┼────────┼────────────┼────────────────┼─────────────┤
+  │  CWT   │ $51.02 │   49  │    $51.02   │   $50.32  │  1.4%  │ $50.87 │   +0.3%    │     x1.25      │  2026-12-14 │
+  ├────────┼────────┼───────┼─────────────┼───────────┼────────┼────────┼────────────┼────────────────┼─────────────┤
+  │  ARLP  │ $22.79 │   46  │    $22.79   │   $22.20  │  2.6%  │ $22.70 │   +0.4%    │     x1.11      │  2026-12-14 │
+  └────────┴────────┴───────┴─────────────┴───────────┴────────┴────────┴────────────┴────────────────┴─────────────┘
+
+  COLUMN KEY
+  ──────────────────────────────────────────────────────
+  Score           0-100 (breakout above B's high + C's body + how
+                  hard B was rejected + volume + above SMA50 + freshness)
+  Entry_Price     candle C's close
+  Stop_Loss       lower of candle B's and C's lows
+  A_High          candle A's high (the liquidity level B swept)
+  B_High          candle B's high (the level C had to close above)
+  Sweep_%         how far B's high went above A's high
+  B_Reject_%      how far B closed below A's close
+  Breakout_%      C's close vs B's high
+  Signal_Date     date of candle C
+  ──────────────────────────────────────────────────────
+  💰 Position sizing: max loss $40 per trade — 3 sized, 0 with Quantity 0 (stop wider than the max loss per share, or no valid stop)
+  🏅 Best 10: ranking 3 qualified stocks (trend, catalyst, value) ...
+  🏅 stop rules: 3 of 3 stops widened to 2.5 ATR  [stop_rules_20261215.csv]
+  🏅 Best 10 → /home/runner/work/Snowflake_DDL/Snowflake_DDL/best10_daily_liquidity_sweep_breakout_v1_20261215_1954.csv  (49s)
+     #1  MMS         53  (trend 22, catalyst 16, value 15)  above SMA200, SMA50 rising, contract/order news, positive news, beat last EPS
+     #2  CWT         50  (trend 35, catalyst 0, value 15)  above SMA200, SMA50 rising, SMA200 turning up
+     #3  ARLP        12  (trend 0, catalyst 12, value 0)  contract/order news, beat last EPS
+
+  💾 CSV → /home/runner/work/Snowflake_DDL/Snowflake_DDL/daily_liquidity_sweep_breakout_20261215_1953.csv
+  📋 TradingView → /home/runner/work/Snowflake_DDL/Snowflake_DDL/tv_daily_liquidity_sweep_breakout_20261215_1953.txt
+
+  📋 Tickers (comma-separated):
+  MMS, CWT, ARLP
+[Email] Sending to vikramaga24@gmail.com  (3 results)...
+[Email] 📎 Attached: daily_liquidity_sweep_breakout_20261215_1953.csv (711 bytes)
+[Email] Connecting to smtp.gmail.com:465 ...
+  🏅 Best 10 added to the email (html text)
+[Email] ✅  Sent successfully to: vikramaga24@gmail.com
+[Email]    Subject: 📊 Liquidity Sweep Breakout — 3 signals — 2026-12-15
+  (CI: files in workspace, email sent)
+  📊 Chart → /home/runner/work/Snowflake_DDL/Snowflake_DDL/daily_liquidity_sweep_breakout_chart_20261215_1953.png
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📋 SIGNAL (all required). The last 3 daily candles:
+  A (3rd day back), B, C (current).
+
+  1) CANDLE A: GREEN.
+  2) CANDLE B: HIGH goes ABOVE candle A's high (liquidity sweep)...
+  3) ...but B CLOSES BELOW candle A's close.
+  4) CANDLE C: CLOSES ABOVE candle B's high...
+  5) ...and is GREEN.
+
+  signal_lookback_days = 1  (1 = C must be the latest candle)
+
+  📋 OUTPUT (reasonable defaults — not explicitly requested)
+  Entry_Price = candle C's CLOSE
+  Stop_Loss   = the lower of candle B's and C's LOWS
+  SMA50       = trend context (score bonus only, not a gate)
+  Universe    = price >= 10 USD, 20d avg volume >= 100k
+
+  📋 SCORE (0-100)
+  Base 20 + C's close above B's high (0-20) + C's body (0-15)
+  + how far B closed below A's close (0-10) + volume vs 20d avg
+  (0-15) + above SMA50 (10) + freshness (0-10); -10 if stop risk > 12%
+
+  ⚙️  TUNE IF 0 RESULTS
+  signal_lookback_days            1 → 3
+  min_price                      10 → 5
+  min_avg_volume             100000 → 50000
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
