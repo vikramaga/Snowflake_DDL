@@ -114,7 +114,8 @@ def rank(jobs, cfg, seen_ids: set) -> tuple[list, dict]:
         if kws:
             text = f"{j['title']} {j['description']}".lower()
             hit = [k for k in kws if _has(text, k)]
-            if not hit or any(_has(j["title"].lower(), e) for e in cfg["title"]["exclude_any"]):
+            n_hit = len(hit) - (1 if {"adf", "azure data factory"} <= set(hit) else 0)
+            if n_hit < int(cfg.get("keywords_min") or 1) or any(_has(j["title"].lower(), e) for e in cfg["title"]["exclude_any"]):
                 stats["title"] += 1
                 continue
         else:
