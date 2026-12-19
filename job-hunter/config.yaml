@@ -19,6 +19,16 @@ queries:
   - Data Engineering Lead Azure
   - Head of Data Engineering
 
+# Keyword mode (Vik, 19 Dec 2026): send any job whose title or description mentions at least one of these.
+# When this list is set, the title/seniority filter and digest.min_score are not used (the score only orders the list).
+# Location, the excluded titles below and the "already sent" list still apply. Delete the list to go back to the title rules.
+keywords_any:
+  - databricks
+  - pyspark
+  - adf
+  - azure data factory
+  - sql
+
 # Locations: a job must match at least one of these (case-insensitive)
 locations:
   remote_keywords: [remote, work from home, wfh, anywhere in india, hybrid]
@@ -115,9 +125,9 @@ experience:
   max_years_ok: 18
 
 digest:
-  top_n: 15                 # jobs in the email
+  top_n: 40                 # jobs in the email
   min_score: 35             # 0-100; anything below is dropped
-  max_age_days: 4           # ignore postings older than this
+  max_age_days: 14          # ignore postings older than this
   cover_notes_for_top: 8    # tailored notes generated for the top N
 
 # Company career boards with public JSON feeds (direct-apply links).

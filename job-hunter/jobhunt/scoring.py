@@ -110,16 +110,26 @@ def rank(jobs, cfg, seen_ids: set) -> tuple[list, dict]:
         if j["posted"] and j["posted"] < cutoff and j["source"] in ("Greenhouse", "Lever"):
             stats["old"] += 1
             continue
-        ok, _ = title_ok(j["title"], cfg)
-        if not ok:
-            stats["title"] += 1
-            continue
+        kws = cfg.get("keywords_any") or []
+        if kws:
+            text = f"{j['title']} {j['description']}".lower()
+            hit = [k for k in kws if _has(text, k)]
+            if not hit or any(_has(j["title"].lower(), e) for e in cfg["title"]["exclude_any"]):
+                stats["title"] += 1
+                continue
+        else:
+            ok, _ = title_ok(j["title"], cfg)
+            if not ok:
+                stats["title"] += 1
+                continue
         ok, place = location_ok(j, cfg)
         if not ok:
             stats["location"] += 1
             continue
         s = score(j, cfg)
-        if s["score"] < d["min_score"]:
+        if kws:
+            s["notes"] = [f"keywords: {', '.join(hit)}"] + s["notes"]
+        if not kws and s["score"] < d["min_score"]:
             stats["low_score"] += 1
             continue
         out.append({**j, **s, "place": place})

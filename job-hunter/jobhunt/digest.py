@@ -46,11 +46,11 @@ def render(jobs, stats, cfg) -> tuple[str, str]:
         rows.append('<tr><td style="padding:20px 0;color:#57606a">No new matching roles today. The search will run again tomorrow.</td></tr>')
     s = stats
     funnel = (f"Fetched {s['fetched']} · duplicates {s['duplicate']} · already sent {s['seen']} · "
-              f"title filtered {s['title']} · location filtered {s['location']} · low score {s['low_score']} · "
+              f"title/keyword filtered {s['title']} · location filtered {s['location']} · low score {s['low_score']} · "
               f"<b>kept {s['kept']}</b>")
     body = f"""<html><body style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:720px;margin:auto;color:#1f2328">
 <h2 style="margin-bottom:4px">Databricks Lead / Manager - daily matches</h2>
-<div style="color:#57606a;font-size:13px">{today} · Remote India, NCR, Bangalore, Hyderabad, Pune · Senior Lead and above</div>
+<div style="color:#57606a;font-size:13px">{today} · Remote India, NCR, Bangalore, Hyderabad, Pune · {_e(('mentions ' + ', '.join(cfg['keywords_any'])) if cfg.get('keywords_any') else 'Senior Lead and above')}</div>
 <table style="width:100%;border-collapse:collapse;margin-top:10px">{''.join(rows)}</table>
 <p style="font-size:12px;color:#57606a;margin-top:18px">{funnel}<br>
 Score = skill overlap with your resume (70) + title fit (25) ± experience fit. Tune weights in config.yaml.</p>
