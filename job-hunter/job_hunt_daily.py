@@ -18,6 +18,7 @@ if not env.get("SMTP_PASSWORD"):
 if not env.get("DIGEST_TO") and env.get("EMAIL_TO"):
     env["DIGEST_TO"] = env["EMAIL_TO"].split(",")[0].strip()
 dry = env.get("JOB_HUNT_DRY_RUN") == "1"
+env.setdefault("SEND_EMPTY_DIGEST", "1")   # email every run, even with no new roles, so a quiet day is visible
 print(f"Job hunt: email {'set' if env['SMTP_USER'] and env['SMTP_PASSWORD'] else 'NOT set'}, "
       f"Adzuna {'on' if env.get('ADZUNA_APP_ID') else 'off'}, JSearch {'on' if env.get('RAPIDAPI_KEY') else 'off'}, "
       f"Claude notes {'on' if env.get('ANTHROPIC_API_KEY') else 'off'}, dry run {dry}", flush=True)
