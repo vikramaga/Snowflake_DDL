@@ -1,0 +1,204 @@
+✅  Dependencies installed
+✅  yfinance 1.9.0  |  numpy 2.4.6  |  [Script/CI]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EMAIL CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ GMAIL_USER  : vikr***.com
+  ✅ GMAIL_PASS  : ****************  (16 chars)
+  ✅ EMAIL_TO    : vikramaga24@gmail.com
+  ✅ Email will be sent after scan
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 1  DATA CHECK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ AAPL: daily 380 bars ($342.43, 2026-12-23)
+  ✅ MSFT: daily 380 bars ($460.21, 2026-12-23)
+  ✅ NVDA: daily 380 bars ($140.81, 2026-12-23)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 2  FETCH TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ nasdaqlisted      : +3136 → 3136
+  ✅ otherlisted       : +2244 → 5380
+  ⚠️  NASDAQ API: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)
+  ✅ Static fallback   : +  22 → 5402
+
+  🎯 Total: 5402 tickers
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 3  SCANNING 5402 TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Fetching daily bars (single download per ticker)
+  Signal: RSI(2) < 3, ATR10 >= 3% of price, 20d traded value >= $20M
+
+Daily fetch:   0%|          | 0/5402 [00:00<?]Daily fetch:   1%|          | 50/5402 [00:02<04:30]Daily fetch:   2%|▏         | 100/5402 [00:06<06:23]Daily fetch:   3%|▎         | 150/5402 [00:10<06:23]Daily fetch:   4%|▎         | 200/5402 [00:14<06:28]Daily fetch:   5%|▍         | 250/5402 [00:18<06:29]Daily fetch:   6%|▌         | 300/5402 [00:22<06:28]Daily fetch:   6%|▋         | 350/5402 [00:25<06:23]Daily fetch:   7%|▋         | 400/5402 [00:30<06:40]Daily fetch:   8%|▊         | 450/5402 [00:34<06:50]Daily fetch:   9%|▉         | 500/5402 [00:40<07:18]Daily fetch:  10%|█         | 550/5402 [00:44<07:27]Daily fetch:  11%|█         | 600/5402 [00:49<07:23]Daily fetch:  12%|█▏        | 650/5402 [00:54<07:16]Daily fetch:  13%|█▎        | 700/5402 [00:58<07:12]Daily fetch:  14%|█▍        | 750/5402 [01:03<07:11]Daily fetch:  15%|█▍        | 800/5402 [01:08<07:19]Daily fetch:  16%|█▌        | 850/5402 [01:13<07:19]Daily fetch:  17%|█▋        | 900/5402 [01:18<07:23]$CBO: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$CBX: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+
+2 Failed downloads:
+['CBO', 'CBX']: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$CBO: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$CBO: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$CBX: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$CBX: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+Daily fetch:  18%|█▊        | 950/5402 [01:23<07:15]$CFLT: possibly delisted; no timezone found
+
+1 Failed download:
+['CFLT']: possibly delisted; no timezone found
+$CFLT: possibly delisted; no timezone found
+$CFLT: possibly delisted; no timezone found
+Daily fetch:  19%|█▊        | 1000/5402 [01:28<07:19]Daily fetch:  19%|█▉        | 1050/5402 [01:33<07:15]Daily fetch:  20%|██        | 1100/5402 [01:38<06:56]Daily fetch:  21%|██▏       | 1150/5402 [01:42<06:45]Daily fetch:  22%|██▏       | 1200/5402 [01:47<06:35]$CTEST: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+
+1 Failed download:
+['CTEST']: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$CTEST: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$CTEST: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+Daily fetch:  23%|██▎       | 1250/5402 [01:52<06:37]Daily fetch:  24%|██▍       | 1300/5402 [01:57<06:42]Daily fetch:  25%|██▍       | 1350/5402 [02:02<06:37]Daily fetch:  26%|██▌       | 1400/5402 [02:07<06:34]Daily fetch:  27%|██▋       | 1450/5402 [02:12<06:22]Daily fetch:  28%|██▊       | 1500/5402 [02:15<05:46]Daily fetch:  29%|██▊       | 1550/5402 [02:19<05:19]Daily fetch:  30%|██▉       | 1600/5402 [02:23<05:13]Daily fetch:  31%|███       | 1650/5402 [02:26<05:02]Daily fetch:  31%|███▏      | 1700/5402 [02:30<04:54]$EXAS: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+
+1 Failed download:
+['EXAS']: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$EXAS: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$EXAS: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+Daily fetch:  32%|███▏      | 1750/5402 [02:34<04:52]Daily fetch:  33%|███▎      | 1800/5402 [02:38<04:42]Daily fetch:  34%|███▍      | 1850/5402 [02:42<04:34]Daily fetch:  35%|███▌      | 1900/5402 [02:46<04:32]Daily fetch:  36%|███▌      | 1950/5402 [02:50<04:26]Daily fetch:  37%|███▋      | 2000/5402 [02:53<04:24]Daily fetch:  38%|███▊      | 2050/5402 [02:57<04:18]Daily fetch:  39%|███▉      | 2100/5402 [03:01<04:19]Daily fetch:  40%|███▉      | 2150/5402 [03:05<04:16]Daily fetch:  41%|████      | 2200/5402 [03:09<04:10]Daily fetch:  42%|████▏     | 2250/5402 [03:13<04:00]Daily fetch:  43%|████▎     | 2300/5402 [03:17<03:56]Daily fetch:  44%|████▎     | 2350/5402 [03:21<03:57]Daily fetch:  44%|████▍     | 2400/5402 [03:25<04:00]$IGZ: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+
+1 Failed download:
+['IGZ']: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$IGZ: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$IGZ: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+Daily fetch:  45%|████▌     | 2450/5402 [03:29<03:53]Daily fetch:  46%|████▋     | 2500/5402 [03:32<03:41]$IPXX: possibly delisted; no timezone found
+
+1 Failed download:
+['IPXX']: possibly delisted; no timezone found
+$IPXX: possibly delisted; no timezone found
+$IPXX: possibly delisted; no timezone found
+Daily fetch:  47%|████▋     | 2550/5402 [03:37<03:47]Daily fetch:  48%|████▊     | 2600/5402 [03:41<03:54]Daily fetch:  49%|████▉     | 2650/5402 [03:46<04:04]Daily fetch:  50%|████▉     | 2700/5402 [03:51<04:08]Daily fetch:  51%|█████     | 2750/5402 [03:56<04:06]Daily fetch:  52%|█████▏    | 2800/5402 [04:01<04:01]Daily fetch:  53%|█████▎    | 2850/5402 [04:06<04:00]Daily fetch:  54%|█████▎    | 2900/5402 [04:10<03:55]Daily fetch:  55%|█████▍    | 2950/5402 [04:15<03:50]Daily fetch:  56%|█████▌    | 3000/5402 [04:20<03:48]Daily fetch:  56%|█████▋    | 3050/5402 [04:25<03:46]Daily fetch:  57%|█████▋    | 3100/5402 [04:30<03:42]Daily fetch:  58%|█████▊    | 3150/5402 [04:33<03:22]Daily fetch:  59%|█████▉    | 3200/5402 [04:38<03:15]Daily fetch:  60%|██████    | 3250/5402 [04:42<03:08]Daily fetch:  61%|██████    | 3300/5402 [04:46<02:58]Daily fetch:  62%|██████▏   | 3350/5402 [04:50<02:51]Daily fetch:  63%|██████▎   | 3400/5402 [04:53<02:40]Daily fetch:  64%|██████▍   | 3450/5402 [04:58<02:38]$OAKH: possibly delisted; no timezone found
+
+1 Failed download:
+['OAKH']: possibly delisted; no timezone found
+$OAKH: possibly delisted; no timezone found
+$OAKH: possibly delisted; no timezone found
+Daily fetch:  65%|██████▍   | 3500/5402 [05:01<02:30]Daily fetch:  66%|██████▌   | 3550/5402 [05:06<02:32]Daily fetch:  67%|██████▋   | 3600/5402 [05:09<02:22]Daily fetch:  68%|██████▊   | 3650/5402 [05:13<02:16]Daily fetch:  68%|██████▊   | 3700/5402 [05:17<02:10]Daily fetch:  69%|██████▉   | 3750/5402 [05:20<02:03]Daily fetch:  70%|███████   | 3800/5402 [05:24<02:00]Daily fetch:  71%|███████▏  | 3850/5402 [05:28<01:57]Daily fetch:  72%|███████▏  | 3900/5402 [05:32<01:56]$PSTG: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+
+1 Failed download:
+['PSTG']: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$PSTG: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$PSTG: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+Daily fetch:  73%|███████▎  | 3950/5402 [05:36<01:56]Daily fetch:  74%|███████▍  | 4000/5402 [05:40<01:52]Daily fetch:  75%|███████▍  | 4050/5402 [05:45<01:51]Daily fetch:  76%|███████▌  | 4100/5402 [05:50<01:52]Daily fetch:  77%|███████▋  | 4150/5402 [05:55<01:53]Daily fetch:  78%|███████▊  | 4200/5402 [06:00<01:52]Daily fetch:  79%|███████▊  | 4250/5402 [06:05<01:49]Daily fetch:  80%|███████▉  | 4300/5402 [06:10<01:51]Daily fetch:  81%|████████  | 4350/5402 [06:16<01:50]Daily fetch:  81%|████████▏ | 4400/5402 [06:20<01:37]$SMAR: possibly delisted; no timezone found
+
+1 Failed download:
+['SMAR']: possibly delisted; no timezone found
+$SMAR: possibly delisted; no timezone found
+$SMAR: possibly delisted; no timezone found
+Daily fetch:  82%|████████▏ | 4450/5402 [06:24<01:27]Daily fetch:  83%|████████▎ | 4500/5402 [06:28<01:20]Daily fetch:  84%|████████▍ | 4550/5402 [06:32<01:13]Daily fetch:  85%|████████▌ | 4600/5402 [06:36<01:05]Daily fetch:  86%|████████▌ | 4650/5402 [06:40<01:01]Daily fetch:  87%|████████▋ | 4700/5402 [06:44<00:57]Daily fetch:  88%|████████▊ | 4750/5402 [06:48<00:52]Daily fetch:  89%|████████▉ | 4800/5402 [06:51<00:46]Daily fetch:  90%|████████▉ | 4850/5402 [06:56<00:45]Daily fetch:  91%|█████████ | 4900/5402 [07:00<00:40]Daily fetch:  92%|█████████▏| 4950/5402 [07:04<00:35]Daily fetch:  93%|█████████▎| 5000/5402 [07:07<00:31]Daily fetch:  93%|█████████▎| 5050/5402 [07:12<00:28]Daily fetch:  94%|█████████▍| 5100/5402 [07:16<00:24]Daily fetch:  95%|█████████▌| 5150/5402 [07:20<00:20]Daily fetch:  96%|█████████▋| 5200/5402 [07:24<00:16]Daily fetch:  97%|█████████▋| 5250/5402 [07:28<00:12]Daily fetch:  98%|█████████▊| 5300/5402 [07:32<00:08]$ZAZZT: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+
+1 Failed download:
+['ZAZZT']: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+Daily fetch:  99%|█████████▉| 5350/5402 [07:36<00:04]$ZIEXT: possibly delisted; no timezone found
+$ZVV: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZCZZT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZXIET: possibly delisted; no timezone found
+$ZBZZT: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZTEST: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+
+7 Failed downloads:
+['ZIEXT', 'ZCZZT', 'ZEXIT', 'ZXIET']: possibly delisted; no timezone found
+['ZVV', 'ZBZZT', 'ZTEST']: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZCZZT: possibly delisted; no timezone found
+$ZCZZT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZTEST: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZTEST: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZVV: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZVV: possibly delisted; no price data found  (1d 2025-06-22 -> 2026-12-24)
+$ZXIET: possibly delisted; no timezone found
+$ZXIET: possibly delisted; no timezone found
+Daily fetch: 100%|█████████▉| 5400/5402 [07:42<00:00]Daily fetch: 100%|██████████| 5402/5402 [07:44<00:00]Daily fetch: 100%|██████████| 5402/5402 [07:45<00:00]
+
+  Daily data : 5038/5402 tickers
+
+Checking RSI(2) snap-back:   0%|          | 0/5038 [00:00<?, ?stk/s]Checking RSI(2) snap-back:   7%|▋         | 336/5038 [00:00<00:01, 3349.73stk/s]Checking RSI(2) snap-back:  13%|█▎        | 671/5038 [00:00<00:02, 1969.14stk/s]Checking RSI(2) snap-back:  20%|██        | 1020/5038 [00:00<00:01, 2470.90stk/s]Checking RSI(2) snap-back:  27%|██▋       | 1343/5038 [00:00<00:01, 2714.01stk/s]Checking RSI(2) snap-back:  34%|███▎      | 1691/5038 [00:00<00:01, 2953.41stk/s]Checking RSI(2) snap-back:  40%|████      | 2038/5038 [00:00<00:00, 3111.55stk/s]Checking RSI(2) snap-back:  47%|████▋     | 2387/5038 [00:00<00:00, 3222.95stk/s]Checking RSI(2) snap-back:  54%|█████▍    | 2721/5038 [00:00<00:00, 3255.87stk/s]Checking RSI(2) snap-back:  61%|██████    | 3079/5038 [00:01<00:00, 3350.28stk/s]Checking RSI(2) snap-back:  69%|██████▊   | 3459/5038 [00:01<00:00, 3480.78stk/s]Checking RSI(2) snap-back:  76%|███████▌  | 3815/5038 [00:01<00:00, 3502.07stk/s]Checking RSI(2) snap-back:  83%|████████▎ | 4169/5038 [00:01<00:00, 3464.55stk/s]Checking RSI(2) snap-back:  90%|████████▉ | 4518/5038 [00:01<00:00, 3387.94stk/s]Checking RSI(2) snap-back:  96%|█████████▋| 4859/5038 [00:01<00:00, 3315.04stk/s]Checking RSI(2) snap-back: 100%|██████████| 5038/5038 [00:01<00:00, 3168.16stk/s]
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📊  LIVE MATCHES  —  each stock printed the moment it passes all 3 steps
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker    Price       Score    Entry_Price   Target      Stop_Loss    RSI2     ATR_%    Exit_By     
+  ─────────────────────────────────────────────────────────────────────────────────────────────
+  BANF      $97.57      91       $96.00        $97.57      $88.15       0.0      3.2      2027-01-11  
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SCAN COMPLETE
+  Tickers scanned : 5402
+  Daily data      : 5038
+  ✅ Matches       : 1
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🔍 FUNNEL — where ticker-days were filtered out
+  (tallied across every liquid ticker's last 1 trading day(s))
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker-days checked                          : 2314
+  Step 1 — RSI(2) below 3                     : 12
+  Step 2 — + ATR10 >= 3% of price              : 8
+  Step 3 — + traded value >= $20M/day         : 1  (= full signal)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+  ║                                Daily RSI(2) Snap-back   2026-12-24   1 signals                               ║
+  ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+  ┌────────┬────────┬───────┬─────────────┬────────┬───────────┬────────┬────────────┬────────────┬──────┬───────┐
+  │ Ticker │ Price  │ Score │ Entry_Price │ Target │ Stop_Loss │ Risk_% │  Buy_Date  │  Exit_By   │ RSI2 │ ATR_% │
+  ├────────┼────────┼───────┼─────────────┼────────┼───────────┼────────┼────────────┼────────────┼──────┼───────┤
+  │  BANF  │ $97.57 │   91  │    $96.00   │ $97.57 │   $88.15  │  8.2%  │ 2026-12-24 │ 2027-01-11 │ 0.0  │  3.2% │
+  └────────┴────────┴───────┴─────────────┴────────┴───────────┴────────┴────────────┴────────────┴──────┴───────┘
+  💰 Position sizing: max loss $40 per trade — 1 sized, 0 with Quantity 0 (stop wider than the max loss per share, or no valid stop)
+  🏅 Best 10: ranking 1 qualified stocks (trend, catalyst, value) ...
+  🏅 stop rules: 0 of 1 stops widened to 2.5 ATR  [stop_rules_20261223.csv]
+  🏅 Best 10 → /home/runner/work/Snowflake_DDL/Snowflake_DDL/best10_daily_rsi2_snapback_v1_20261224_0650.csv  (18s)
+     #1  BANF        16  (trend 10, catalyst 6, value 0)  SMA50 rising, beat last EPS
+
+  💾 CSV → /home/runner/work/Snowflake_DDL/Snowflake_DDL/daily_rsi2_snapback_20261224_0649.csv
+  📋 TradingView → /home/runner/work/Snowflake_DDL/Snowflake_DDL/tv_daily_rsi2_snapback_20261224_0649.txt
+
+  📋 Tickers (comma-separated):
+  BANF
+[Email] Sending to vikramaga24@gmail.com  (1 results)...
+[Email] 📎 Attached: daily_rsi2_snapback_20261224_0649.csv (342 bytes)
+[Email] Connecting to smtp.gmail.com:465 ...
+  🏅 Best 10 added to the email (html text)
+[Email] ✅  Sent successfully to: vikramaga24@gmail.com
+[Email]    Subject: 📊 RSI(2) Snap-back — 1 order — 2026-12-24
+  (CI: files in workspace, email sent)
+  📊 Chart → /home/runner/work/Snowflake_DDL/Snowflake_DDL/daily_rsi2_snapback_chart_20261224_0649.png
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📋 SIGNAL (all required, on the latest daily close)
+  1) RSI(2) below 3  (Wilder RSI)
+  2) ATR10 at least 3% of price
+  3) 20-day average traded value at least $20M
+  Universe: price >= 10 USD, 20d avg volume >= 100,000
+
+  📋 ORDER PLAN
+  Buy    = LIMIT at close - 0.5 x ATR, next session only
+  Target = LIMIT SELL at fill + 0.5 x ATR (GTC)
+  Stop   = fill - 2.5 x ATR
+  Time   = sell at the open on Exit_By (10 sessions after the fill day)
+
+  📋 SCORE: ordering only (lower RSI(2) and more liquidity first);
+  not tested as a predictor.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
