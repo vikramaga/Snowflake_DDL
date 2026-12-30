@@ -1,0 +1,451 @@
+✅  Dependencies installed
+✅  yfinance 1.9.0  |  numpy 2.4.6  |  [Script/CI]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EMAIL CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ GMAIL_USER  : vikr***.com
+  ✅ GMAIL_PASS  : ****************  (16 chars)
+  ✅ EMAIL_TO    : vikramaga24@gmail.com
+  ✅ Email will be sent after scan
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 1  DATA CHECK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ AAPL: daily 482 bars ($343.40, 2026-12-29)
+  ✅ MSFT: daily 482 bars ($461.84, 2026-12-29)
+  ✅ NVDA: daily 482 bars ($140.11, 2026-12-29)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 2  FETCH TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ nasdaqlisted      : +3130 → 3130
+  ✅ otherlisted       : +2241 → 5371
+  ⚠️  NASDAQ API: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)
+  ✅ Static fallback   : +  22 → 5393
+
+  🎯 Total: 5393 tickers
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 3  SCANNING 5393 TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Fetching daily bars (single download per ticker)
+  A stock only matches if the weekly candle pattern and weekly
+  and SMA structure all fire within the lookback window
+
+Daily fetch:   0%|          | 0/5393 [00:00<?]Daily fetch:   1%|          | 50/5393 [00:02<03:53]Daily fetch:   2%|▏         | 100/5393 [00:05<05:02]Daily fetch:   3%|▎         | 150/5393 [00:08<05:25]Daily fetch:   4%|▎         | 200/5393 [00:12<05:33]Daily fetch:   5%|▍         | 250/5393 [00:15<05:38]Daily fetch:   6%|▌         | 300/5393 [00:19<05:35]Daily fetch:   6%|▋         | 350/5393 [00:22<05:30]Daily fetch:   7%|▋         | 400/5393 [00:25<05:28]Daily fetch:   8%|▊         | 450/5393 [00:28<05:20]Daily fetch:   9%|▉         | 500/5393 [00:32<05:20]Daily fetch:  10%|█         | 550/5393 [00:35<05:12]Daily fetch:  11%|█         | 600/5393 [00:38<05:12]Daily fetch:  12%|█▏        | 650/5393 [00:41<05:08]Daily fetch:  13%|█▎        | 700/5393 [00:45<05:05]Daily fetch:  14%|█▍        | 750/5393 [00:48<05:02]Daily fetch:  15%|█▍        | 800/5393 [00:51<04:56]Daily fetch:  16%|█▌        | 850/5393 [00:54<04:51]Daily fetch:  17%|█▋        | 900/5393 [00:58<04:54]$CBO: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$CBX: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+
+2 Failed downloads:
+['CBO', 'CBX']: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$CBO: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$CBO: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$CBX: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$CBX: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+Daily fetch:  18%|█▊        | 950/5393 [01:01<04:58]$CFLT: possibly delisted; no timezone found
+
+1 Failed download:
+['CFLT']: possibly delisted; no timezone found
+$CFLT: possibly delisted; no timezone found
+$CFLT: possibly delisted; no timezone found
+Daily fetch:  19%|█▊        | 1000/5393 [01:05<05:01]Daily fetch:  19%|█▉        | 1050/5393 [01:08<04:52]Daily fetch:  20%|██        | 1100/5393 [01:11<04:40]Daily fetch:  21%|██▏       | 1150/5393 [01:14<04:27]Daily fetch:  22%|██▏       | 1200/5393 [01:17<04:21]$CTEST: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+
+1 Failed download:
+['CTEST']: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$CTEST: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$CTEST: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+Daily fetch:  23%|██▎       | 1250/5393 [01:20<04:17]Daily fetch:  24%|██▍       | 1300/5393 [01:23<04:16]Daily fetch:  25%|██▌       | 1350/5393 [01:26<04:14]Daily fetch:  26%|██▌       | 1400/5393 [01:29<04:11]Daily fetch:  27%|██▋       | 1450/5393 [01:33<04:10]Daily fetch:  28%|██▊       | 1500/5393 [01:36<04:05]Daily fetch:  29%|██▊       | 1550/5393 [01:39<03:56]Daily fetch:  30%|██▉       | 1600/5393 [01:42<04:04]Daily fetch:  31%|███       | 1650/5393 [01:45<04:00]Daily fetch:  32%|███▏      | 1700/5393 [01:49<03:55]$EXAS: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+
+1 Failed download:
+['EXAS']: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$EXAS: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$EXAS: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+Daily fetch:  32%|███▏      | 1750/5393 [01:52<03:52]Daily fetch:  33%|███▎      | 1800/5393 [01:55<03:52]Daily fetch:  34%|███▍      | 1850/5393 [01:59<03:53]Daily fetch:  35%|███▌      | 1900/5393 [02:02<03:47]Daily fetch:  36%|███▌      | 1950/5393 [02:05<03:43]Daily fetch:  37%|███▋      | 2000/5393 [02:08<03:38]Daily fetch:  38%|███▊      | 2050/5393 [02:11<03:31]Daily fetch:  39%|███▉      | 2100/5393 [02:14<03:31]Daily fetch:  40%|███▉      | 2150/5393 [02:18<03:26]Daily fetch:  41%|████      | 2200/5393 [02:21<03:23]Daily fetch:  42%|████▏     | 2250/5393 [02:24<03:24]Daily fetch:  43%|████▎     | 2300/5393 [02:27<03:20]Daily fetch:  44%|████▎     | 2350/5393 [02:31<03:18]Daily fetch:  45%|████▍     | 2400/5393 [02:34<03:14]$IGZ: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+
+1 Failed download:
+['IGZ']: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$IGZ: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$IGZ: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+Daily fetch:  45%|████▌     | 2450/5393 [02:37<03:11]Daily fetch:  46%|████▋     | 2500/5393 [02:40<03:06]Daily fetch:  47%|████▋     | 2550/5393 [02:44<03:05]Daily fetch:  48%|████▊     | 2600/5393 [02:47<02:59]Daily fetch:  49%|████▉     | 2650/5393 [02:50<02:58]Daily fetch:  50%|█████     | 2700/5393 [02:53<02:54]Daily fetch:  51%|█████     | 2750/5393 [02:56<02:47]Daily fetch:  52%|█████▏    | 2800/5393 [03:00<02:44]Daily fetch:  53%|█████▎    | 2850/5393 [03:03<02:39]Daily fetch:  54%|█████▍    | 2900/5393 [03:06<02:36]Daily fetch:  55%|█████▍    | 2950/5393 [03:09<02:34]Daily fetch:  56%|█████▌    | 3000/5393 [03:12<02:32]Daily fetch:  57%|█████▋    | 3050/5393 [03:15<02:27]Daily fetch:  57%|█████▋    | 3100/5393 [03:19<02:28]Daily fetch:  58%|█████▊    | 3150/5393 [03:22<02:24]Daily fetch:  59%|█████▉    | 3200/5393 [03:25<02:23]Daily fetch:  60%|██████    | 3250/5393 [03:29<02:23]Daily fetch:  61%|██████    | 3300/5393 [03:32<02:18]Daily fetch:  62%|██████▏   | 3350/5393 [03:35<02:15]Daily fetch:  63%|██████▎   | 3400/5393 [03:38<02:10]Daily fetch:  64%|██████▍   | 3450/5393 [03:42<02:09]Daily fetch:  65%|██████▍   | 3500/5393 [03:45<02:05]Daily fetch:  66%|██████▌   | 3550/5393 [03:49<02:04]Daily fetch:  67%|██████▋   | 3600/5393 [03:52<01:58]Daily fetch:  68%|██████▊   | 3650/5393 [03:55<01:52]Daily fetch:  69%|██████▊   | 3700/5393 [03:58<01:49]Daily fetch:  70%|██████▉   | 3750/5393 [04:01<01:45]Daily fetch:  70%|███████   | 3800/5393 [04:05<01:42]Daily fetch:  71%|███████▏  | 3850/5393 [04:08<01:39]Daily fetch:  72%|███████▏  | 3900/5393 [04:11<01:36]$PSTG: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+
+1 Failed download:
+['PSTG']: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$PSTG: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$PSTG: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+Daily fetch:  73%|███████▎  | 3950/5393 [04:14<01:33]Daily fetch:  74%|███████▍  | 4000/5393 [04:18<01:32]Daily fetch:  75%|███████▌  | 4050/5393 [04:21<01:26]Daily fetch:  76%|███████▌  | 4100/5393 [04:24<01:22]Daily fetch:  77%|███████▋  | 4150/5393 [04:27<01:18]Daily fetch:  78%|███████▊  | 4200/5393 [04:31<01:17]Daily fetch:  79%|███████▉  | 4250/5393 [04:34<01:15]Daily fetch:  80%|███████▉  | 4300/5393 [04:37<01:13]Daily fetch:  81%|████████  | 4350/5393 [04:40<01:08]Daily fetch:  82%|████████▏ | 4400/5393 [04:44<01:04]$SMAR: possibly delisted; no timezone found
+
+1 Failed download:
+['SMAR']: possibly delisted; no timezone found
+$SMAR: possibly delisted; no timezone found
+$SMAR: possibly delisted; no timezone found
+Daily fetch:  83%|████████▎ | 4450/5393 [04:47<01:01]Daily fetch:  83%|████████▎ | 4500/5393 [04:50<00:57]Daily fetch:  84%|████████▍ | 4550/5393 [04:53<00:53]Daily fetch:  85%|████████▌ | 4600/5393 [04:56<00:50]Daily fetch:  86%|████████▌ | 4650/5393 [04:59<00:47]Daily fetch:  87%|████████▋ | 4700/5393 [05:03<00:45]Daily fetch:  88%|████████▊ | 4750/5393 [05:06<00:41]Daily fetch:  89%|████████▉ | 4800/5393 [05:09<00:37]Daily fetch:  90%|████████▉ | 4850/5393 [05:12<00:34]Daily fetch:  91%|█████████ | 4900/5393 [05:15<00:31]Daily fetch:  92%|█████████▏| 4950/5393 [05:19<00:27]Daily fetch:  93%|█████████▎| 5000/5393 [05:22<00:24]Daily fetch:  94%|█████████▎| 5050/5393 [05:25<00:21]Daily fetch:  95%|█████████▍| 5100/5393 [05:28<00:18]Daily fetch:  95%|█████████▌| 5150/5393 [05:31<00:15]Daily fetch:  96%|█████████▋| 5200/5393 [05:35<00:12]Daily fetch:  97%|█████████▋| 5250/5393 [05:38<00:09]Daily fetch:  98%|█████████▊| 5300/5393 [05:41<00:06]$ZBZZT: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZCZZT: possibly delisted; no timezone found
+$ZAZZT: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+
+3 Failed downloads:
+['ZBZZT', 'ZAZZT']: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+['ZCZZT']: possibly delisted; no timezone found
+$ZAZZT: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZCZZT: possibly delisted; no timezone found
+$ZCZZT: possibly delisted; no timezone found
+Daily fetch:  99%|█████████▉| 5350/5393 [05:45<00:02]$ZIEXT: possibly delisted; no timezone found
+$ZXIET: possibly delisted; no timezone found
+$ZTEST: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZEXIT: possibly delisted; no timezone found
+$ZVV: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+
+5 Failed downloads:
+['ZIEXT', 'ZXIET', 'ZEXIT']: possibly delisted; no timezone found
+['ZTEST', 'ZVV']: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZEXIT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZTEST: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZTEST: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZVV: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZVV: possibly delisted; no price data found  (1d 2025-01-29 -> 2026-12-30)
+$ZXIET: possibly delisted; no timezone found
+$ZXIET: possibly delisted; no timezone found
+Daily fetch: 100%|██████████| 5393/5393 [05:48<00:00]Daily fetch: 100%|██████████| 5393/5393 [05:49<00:00]
+
+  Daily data : 4907/5393 tickers
+
+Checking weekly reversal:   0%|          | 0/4907 [00:00<?, ?stk/s]Checking weekly reversal:   2%|▏         | 83/4907 [00:00<00:05, 816.17stk/s]Checking weekly reversal:   3%|▎         | 165/4907 [00:00<00:05, 816.99stk/s]Checking weekly reversal:   5%|▌         | 247/4907 [00:00<00:05, 814.34stk/s]Checking weekly reversal:   7%|▋         | 329/4907 [00:00<00:05, 796.80stk/s]Checking weekly reversal:   8%|▊         | 411/4907 [00:00<00:05, 800.67stk/s]Checking weekly reversal:  10%|█         | 492/4907 [00:00<00:05, 791.45stk/s]Checking weekly reversal:  12%|█▏        | 572/4907 [00:00<00:05, 789.36stk/s]Checking weekly reversal:  13%|█▎        | 658/4907 [00:00<00:05, 810.96stk/s]Checking weekly reversal:  15%|█▌        | 750/4907 [00:00<00:04, 844.22stk/s]Checking weekly reversal:  17%|█▋        | 835/4907 [00:01<00:04, 831.22stk/s]Checking weekly reversal:  19%|█▉        | 924/4907 [00:01<00:04, 848.68stk/s]Checking weekly reversal:  21%|██        | 1017/4907 [00:01<00:04, 869.23stk/s]Checking weekly reversal:  22%|██▏       | 1104/4907 [00:01<00:04, 834.99stk/s]Checking weekly reversal:  24%|██▍       | 1188/4907 [00:01<00:04, 821.46stk/s]Checking weekly reversal:  26%|██▌       | 1273/4907 [00:01<00:04, 829.55stk/s]Checking weekly reversal:  28%|██▊       | 1357/4907 [00:01<00:04, 810.30stk/s]Checking weekly reversal:  29%|██▉       | 1440/4907 [00:01<00:04, 813.89stk/s]Checking weekly reversal:  31%|███       | 1522/4907 [00:01<00:04, 801.27stk/s]Checking weekly reversal:  33%|███▎      | 1603/4907 [00:02<00:06, 527.05stk/s]Checking weekly reversal:  34%|███▍      | 1691/4907 [00:02<00:05, 600.62stk/s]Checking weekly reversal:  36%|███▌      | 1772/4907 [00:02<00:04, 647.70stk/s]Checking weekly reversal:  38%|███▊      | 1866/4907 [00:02<00:04, 719.56stk/s]Checking weekly reversal:  40%|███▉      | 1954/4907 [00:02<00:03, 758.79stk/s]Checking weekly reversal:  42%|████▏     | 2050/4907 [00:02<00:03, 813.12stk/s]Checking weekly reversal:  44%|████▎     | 2137/4907 [00:02<00:03, 788.97stk/s]Checking weekly reversal:  46%|████▌     | 2235/4907 [00:02<00:03, 841.55stk/s]Checking weekly reversal:  47%|████▋     | 2329/4907 [00:02<00:02, 867.58stk/s]Checking weekly reversal:  49%|████▉     | 2419/4907 [00:03<00:02, 874.85stk/s]Checking weekly reversal:  51%|█████     | 2509/4907 [00:03<00:02, 845.75stk/s]Checking weekly reversal:  53%|█████▎    | 2595/4907 [00:03<00:02, 847.87stk/s]Checking weekly reversal:  55%|█████▍    | 2681/4907 [00:03<00:02, 828.45stk/s]Checking weekly reversal:  56%|█████▋    | 2769/4907 [00:03<00:02, 842.18stk/s]Checking weekly reversal:  58%|█████▊    | 2854/4907 [00:03<00:02, 832.33stk/s]Checking weekly reversal:  60%|█████▉    | 2938/4907 [00:03<00:02, 810.60stk/s]Checking weekly reversal:  62%|██████▏   | 3024/4907 [00:03<00:02, 822.84stk/s]Checking weekly reversal:  63%|██████▎   | 3107/4907 [00:03<00:02, 793.82stk/s]Checking weekly reversal:  65%|██████▌   | 3192/4907 [00:04<00:02, 806.76stk/s]Checking weekly reversal:  67%|██████▋   | 3284/4907 [00:04<00:01, 839.12stk/s]Checking weekly reversal:  69%|██████▊   | 3370/4907 [00:04<00:01, 842.56stk/s]Checking weekly reversal:  70%|███████   | 3457/4907 [00:04<00:01, 849.14stk/s]Checking weekly reversal:  72%|███████▏  | 3544/4907 [00:04<00:01, 852.48stk/s]Checking weekly reversal:  74%|███████▍  | 3630/4907 [00:04<00:01, 852.17stk/s]Checking weekly reversal:  76%|███████▌  | 3723/4907 [00:04<00:01, 871.39stk/s]Checking weekly reversal:  78%|███████▊  | 3811/4907 [00:04<00:01, 871.34stk/s]Checking weekly reversal:  79%|███████▉  | 3899/4907 [00:04<00:01, 847.75stk/s]Checking weekly reversal:  81%|████████  | 3984/4907 [00:04<00:01, 833.57stk/s]Checking weekly reversal:  83%|████████▎ | 4071/4907 [00:05<00:00, 841.53stk/s]Checking weekly reversal:  85%|████████▍ | 4162/4907 [00:05<00:00, 858.06stk/s]Checking weekly reversal:  87%|████████▋ | 4248/4907 [00:05<00:00, 832.91stk/s]Checking weekly reversal:  88%|████████▊ | 4332/4907 [00:05<00:00, 832.33stk/s]Checking weekly reversal:  90%|█████████ | 4417/4907 [00:05<00:00, 835.50stk/s]Checking weekly reversal:  92%|█████████▏| 4501/4907 [00:05<00:00, 827.05stk/s]Checking weekly reversal:  93%|█████████▎| 4584/4907 [00:05<00:00, 822.34stk/s]Checking weekly reversal:  95%|█████████▌| 4671/4907 [00:05<00:00, 832.46stk/s]Checking weekly reversal:  97%|█████████▋| 4755/4907 [00:05<00:00, 817.03stk/s]Checking weekly reversal:  99%|█████████▉| 4855/4907 [00:05<00:00, 870.04stk/s]Checking weekly reversal: 100%|██████████| 4907/4907 [00:06<00:00, 813.98stk/s]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📊  LIVE MATCHES  —  each stock printed the moment it passes all 3 timeframes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker    Price       Score    Entry_Price   Stop_Loss    Prev_Week_%    Curr_Week_%    Reversal_x 
+  ─────────────────────────────────────────────────────────────────────────────────────────────
+  A         $185.13     41       $185.13       $182.05      -0.1           0.1            2.09       
+  AKAM      $122.00     48       $122.00       $116.00      -1.2           3.9            3.34       
+  AME       $241.57     25       $241.57       $236.29      -0.1           0.2            2.09       
+  APLE      $18.95      51       $18.95        $18.28       -0.6           1.9            2.93       
+  BNED      $16.83      68       $16.83        $16.27       -0.2           0.8            4.67       
+  BST       $45.49      71       $45.49        $43.56       -0.3           3.0            11.03      
+  CHT       $52.59      43       $52.59        $51.82       -0.5           1.2            2.36       
+  CLMB      $47.72      77       $47.72        $44.12       -0.2           1.6            8.42       
+  COLM      $67.26      64       $67.26        $64.05       -0.1           0.6            9.74       
+  COTY      $3.61       49       $3.61         $3.42        -0.8           2.3            2.71       
+  CSL       $403.04     40       $403.04       $391.32      -0.4           1.0            2.71       
+  CTS       $61.38      64       $61.38        $58.30       -0.4           2.6            5.98       
+  CYRX      $19.49      77       $19.49        $18.78       -0.1           1.6            30.16      
+  DIN       $37.60      46       $37.60        $35.62       -1.8           4.4            2.5        
+  DRI       $247.38     73       $247.38       $240.62      -0.3           1.4            5.4        
+  GLBE      $38.04      62       $38.04        $37.57       -0.2           1.5            7.32       
+  HELE      $35.45      63       $35.45        $33.10       -1.0           3.8            3.91       
+  HNGE      $132.27     69       $132.27       $129.11      -0.2           0.9            4.85       
+  HST       $24.45      58       $24.45        $23.75       -0.4           1.9            4.52       
+  ICFI      $78.89      29       $78.89        $76.03       -0.3           0.7            2.8        
+  IEX       $231.72     42       $231.72       $227.00      -0.1           0.2            3.54       
+  IHG       $173.34     31       $173.34       $171.34      -0.0           0.1            2.01       
+  INTA      $42.35      63       $42.35        $39.71       -0.8           3.3            3.98       
+  MOD       $253.77     42       $253.77       $252.06      -0.1           0.2            2.16       
+  NGL       $17.29      55       $17.29        $15.30       -3.5           10.1           2.88       
+  NLST      $6.52       100      $6.52         $5.11        -0.7           25.1           33.82      
+  NTCT      $40.59      56       $40.59        $38.59       -1.0           4.1            4.03       
+  PFGC      $112.19     44       $112.19       $110.26      -0.3           1.1            3.04       
+  PK        $16.73      79       $16.73        $15.73       -0.1           4.2            67.25      
+  PRG       $46.87      52       $46.87        $45.13       -0.5           1.5            3.09       
+  RCBC      $55.75      41       $55.75        $52.55       -1.4           3.1            2.14       
+  REED      $6.02       47       $6.02         $4.31        -3.1           6.4            2.05       
+  RLJ       $12.01      47       $12.01        $11.65       -1.1           2.9            2.66       
+  RSKD      $10.82      41       $10.82        $10.50       -0.6           1.1            2.02       
+  SEI       $73.05      74       $73.05        $67.84       -0.6           4.4            6.92       
+  TCRT      $2.92       87       $2.92         $2.39        -2.8           14.5           5.26       
+  TLS       $12.55      73       $12.55        $11.33       -2.1           9.2            4.42       
+  TONT      $11.06      28       $11.06        $10.80       -1.0           2.4            2.34       
+  TYL       $415.19     42       $415.19       $403.49      -0.7           1.5            2.19       
+  UPBD      $30.93      51       $30.93        $29.84       -0.7           1.9            2.91       
+  USEA      $3.41       69       $3.41         $2.92        -3.4           12.2           3.65       
+  USFD      $110.79     69       $110.79       $108.82      -0.2           0.9            5.55       
+  USNA      $18.56      63       $18.56        $17.80       -0.1           2.6            47.44      
+  VAI       $3.76       100      $3.76         $2.74        -1.8           31.7           17.75      
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SCAN COMPLETE
+  Tickers scanned : 5393
+  Daily data      : 4907
+  ✅ Matches       : 44
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🔍 FUNNEL — where tickers were filtered out
+  (evaluated once per liquid ticker, on its last 2 weekly candles)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Tickers checked                             : 3210
+  Step 1 — previous week red                  : 1121
+  Step 2 — + current week green                : 515
+  Step 3 — + gain > 2x prior decline         : 95
+  Step 4 — + above weekly SMA50                : 44  (= full pattern)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+  ║                     Weekly Reversal (2x) Above Weekly SMA50   2026-12-30   44 matches                    ║
+  ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+  ┌────────┬─────────┬───────┬─────────────┬───────────┬─────────────┬─────────────┬────────────┬────────────┐
+  │ Ticker │  Price  │ Score │ Entry_Price │ Stop_Loss │ Prev_Week_% │ Curr_Week_% │ Reversal_x │ Curr_Week  │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  NLST  │  $6.52  │  100  │    $6.52    │   $5.11   │    -0.7%    │    +25.1%   │   33.82x   │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  VAI   │  $3.76  │  100  │    $3.76    │   $2.74   │    -1.8%    │    +31.7%   │   17.75x   │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  TCRT  │  $2.92  │   87  │    $2.92    │   $2.39   │    -2.8%    │    +14.5%   │   5.26x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │   PK   │  $16.73 │   79  │    $16.73   │   $15.73  │    -0.1%    │    +4.2%    │   67.25x   │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  CLMB  │  $47.72 │   77  │    $47.72   │   $44.12  │    -0.2%    │    +1.6%    │   8.42x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  CYRX  │  $19.49 │   77  │    $19.49   │   $18.78  │    -0.1%    │    +1.6%    │   30.16x   │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  SEI   │  $73.05 │   74  │    $73.05   │   $67.84  │    -0.6%    │    +4.4%    │   6.92x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  DRI   │ $247.38 │   73  │   $247.38   │  $240.62  │    -0.3%    │    +1.4%    │   5.40x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  TLS   │  $12.55 │   73  │    $12.55   │   $11.33  │    -2.1%    │    +9.2%    │   4.42x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  BST   │  $45.49 │   71  │    $45.49   │   $43.56  │    -0.3%    │    +3.0%    │   11.03x   │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  HNGE  │ $132.27 │   69  │   $132.27   │  $129.11  │    -0.2%    │    +0.9%    │   4.85x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  USEA  │  $3.41  │   69  │    $3.41    │   $2.92   │    -3.4%    │    +12.2%   │   3.65x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  USFD  │ $110.79 │   69  │   $110.79   │  $108.82  │    -0.2%    │    +0.9%    │   5.55x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  BNED  │  $16.83 │   68  │    $16.83   │   $16.27  │    -0.2%    │    +0.8%    │   4.67x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  COLM  │  $67.26 │   64  │    $67.26   │   $64.05  │    -0.1%    │    +0.6%    │   9.74x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  CTS   │  $61.38 │   64  │    $61.38   │   $58.30  │    -0.4%    │    +2.6%    │   5.98x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  HELE  │  $35.45 │   63  │    $35.45   │   $33.10  │    -1.0%    │    +3.8%    │   3.91x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  INTA  │  $42.35 │   63  │    $42.35   │   $39.71  │    -0.8%    │    +3.3%    │   3.98x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  USNA  │  $18.56 │   63  │    $18.56   │   $17.80  │    -0.1%    │    +2.6%    │   47.44x   │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  GLBE  │  $38.04 │   62  │    $38.04   │   $37.57  │    -0.2%    │    +1.5%    │   7.32x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  HST   │  $24.45 │   58  │    $24.45   │   $23.75  │    -0.4%    │    +1.9%    │   4.52x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  NTCT  │  $40.59 │   56  │    $40.59   │   $38.59  │    -1.0%    │    +4.1%    │   4.03x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  NGL   │  $17.29 │   55  │    $17.29   │   $15.30  │    -3.5%    │    +10.1%   │   2.88x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  PRG   │  $46.87 │   52  │    $46.87   │   $45.13  │    -0.5%    │    +1.5%    │   3.09x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  APLE  │  $18.95 │   51  │    $18.95   │   $18.28  │    -0.6%    │    +1.9%    │   2.93x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  UPBD  │  $30.93 │   51  │    $30.93   │   $29.84  │    -0.7%    │    +1.9%    │   2.91x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  COTY  │  $3.61  │   49  │    $3.61    │   $3.42   │    -0.8%    │    +2.3%    │   2.71x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  AKAM  │ $122.00 │   48  │   $122.00   │  $116.00  │    -1.2%    │    +3.9%    │   3.34x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  REED  │  $6.02  │   47  │    $6.02    │   $4.31   │    -3.1%    │    +6.4%    │   2.05x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  RLJ   │  $12.01 │   47  │    $12.01   │   $11.65  │    -1.1%    │    +2.9%    │   2.66x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  DIN   │  $37.60 │   46  │    $37.60   │   $35.62  │    -1.8%    │    +4.4%    │   2.50x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  PFGC  │ $112.19 │   44  │   $112.19   │  $110.26  │    -0.3%    │    +1.1%    │   3.04x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  CHT   │  $52.59 │   43  │    $52.59   │   $51.82  │    -0.5%    │    +1.2%    │   2.36x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  IEX   │ $231.72 │   42  │   $231.72   │  $227.00  │    -0.1%    │    +0.2%    │   3.54x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  MOD   │ $253.77 │   42  │   $253.77   │  $252.06  │    -0.1%    │    +0.2%    │   2.16x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  TYL   │ $415.19 │   42  │   $415.19   │  $403.49  │    -0.7%    │    +1.5%    │   2.19x    │ 2027-01-03 │HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+TONT: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+BST: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │   A    │ $185.13 │   41  │   $185.13   │  $182.05  │    -0.1%    │    +0.1%    │   2.09x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  RCBC  │  $55.75 │   41  │    $55.75   │   $52.55  │    -1.4%    │    +3.1%    │   2.14x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  RSKD  │  $10.82 │   41  │    $10.82   │   $10.50  │    -0.6%    │    +1.1%    │   2.02x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  CSL   │ $403.04 │   40  │   $403.04   │  $391.32  │    -0.4%    │    +1.0%    │   2.71x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  IHG   │ $173.34 │   31  │   $173.34   │  $171.34  │    -0.0%    │    +0.1%    │   2.01x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  ICFI  │  $78.89 │   29  │    $78.89   │   $76.03  │    -0.3%    │    +0.7%    │   2.80x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  TONT  │  $11.06 │   28  │    $11.06   │   $10.80  │    -1.0%    │    +2.4%    │   2.34x    │ 2027-01-03 │
+  ├────────┼─────────┼───────┼─────────────┼───────────┼─────────────┼─────────────┼────────────┼────────────┤
+  │  AME   │ $241.57 │   25  │   $241.57   │  $236.29  │    -0.1%    │    +0.2%    │   2.09x    │ 2027-01-03 │
+  └────────┴─────────┴───────┴─────────────┴───────────┴─────────────┴─────────────┴────────────┴────────────┘
+
+  COLUMN KEY
+  ──────────────────────────────────────────────────────
+  Score           0-100 (reversal size beyond 2x +
+                  weekly gain magnitude + distance above weekly SMA50)
+  Entry_Price     the current week's close
+  Stop_Loss       the previous week's low
+  Prev_Week_%    previous week's % change (must be negative/red)
+  Curr_Week_%    current week's % change (must be positive/green)
+  Reversal_x      Curr_Week_% / |Prev_Week_%| — must exceed 2
+  Curr_Week / Prev_Week  the two weekly periods being compared (YYYY-MM-DD)
+  ──────────────────────────────────────────────────────
+  💰 Position sizing: max loss $40 per trade — 44 sized, 0 with Quantity 0 (stop wider than the max loss per share, or no valid stop)
+  🏅 Best 10: ranking 44 qualified stocks (trend, catalyst, value) ...
+  🏅 stop rules: 10 of 10 stops widened to 2.5 ATR  [stop_rules_20261229.csv]
+  🏅 Best 10 → /home/runner/work/Snowflake_DDL/Snowflake_DDL/best10_weekly_reversal_2x_above_sma50_v1_20261230_0739.csv  (342s)
+     #1  HST         67  (trend 30, catalyst 14, value 23)  above SMA200, SMA50 rising, SMA200 rising, positive news, beat last EPS, PEG <= 1.5, analysts Buy, target +11%
+     #2  IHG         66  (trend 35, catalyst 24, value 7)  above SMA200, SMA50 rising, SMA200 turning up, contract/order news, positive news
+     #3  SEI         66  (trend 25, catalyst 10, value 31)  above SMA200, SMA200 turning up, positive news, beat last EPS, fair P/E, analysts Buy, target +47%
+     #4  TYL         60  (trend 35, catalyst 10, value 15)  above SMA200, SMA50 rising, SMA200 turning up, positive news, beat last EPS
+     #5  A           60  (trend 35, catalyst 10, value 15)  above SMA200, SMA50 rising, SMA200 turning up, positive news, beat last EPS
+     #6  CTS         56  (trend 35, catalyst 6, value 15)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #7  PFGC        56  (trend 35, catalyst 6, value 15)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #8  CHT         56  (trend 35, catalyst 6, value 15)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #9  COLM        55  (trend 30, catalyst 6, value 19)  above SMA200, SMA50 rising, SMA200 rising, beat last EPS, fair P/E, target +11%
+     #10 USEA        54  (trend 35, catalyst 6, value 13)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS, target +76%
+
+  💾 CSV → /home/runner/work/Snowflake_DDL/Snowflake_DDL/weekly_reversal_2x_above_sma50_20261230_0733.csv
+  📋 TradingView → /home/runner/work/Snowflake_DDL/Snowflake_DDL/tv_weekly_reversal_2x_above_sma50_20261230_0733.txt
+
+  📋 Tickers (comma-separated):
+  NLST, VAI, TCRT, PK, CLMB, CYRX, SEI, DRI, TLS, BST, HNGE, USEA, USFD, BNED, COLM, CTS, HELE, INTA, USNA, GLBE, HST, NTCT, NGL, PRG, APLE, UPBD, COTY, AKAM, REED, RLJ, DIN, PFGC, CHT, IEX, MOD, TYL, A, RCBC, RSKD, CSL, IHG, ICFI, TONT, AME
+[Email] Sending to vikramaga24@gmail.com  (44 results)...
+[Email] 📎 Attached: weekly_reversal_2x_above_sma50_20261230_0733.csv (6,369 bytes)
+[Email] Connecting to smtp.gmail.com:465 ...
+  🏅 Best 10 added to the email (html text)
+[Email] ✅  Sent successfully to: vikramaga24@gmail.com
+[Email]    Subject: 📊 Weekly Reversal (2x) Above Weekly SMA50 — 44 signals — 2026-12-30
+  (CI: files in workspace, email sent)
+  📊 Chart → /home/runner/work/Snowflake_DDL/Snowflake_DDL/weekly_reversal_2x_above_sma50_chart_20261230_0733.png
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📋 SIGNAL (all required — evaluated on the most recent 2 weekly
+  candles per ticker; a slow, weekly-timeframe pattern, not a
+  rolling daily-window scan)
+
+  1) PREVIOUS WEEK RED: closed below its open.
+  2) CURRENT WEEK GREEN: closes above its open.
+  3) REVERSAL MAGNITUDE: current week's % gain exceeds
+     reversal_multiplier (2x) the previous week's
+     % decline — e.g. a -5% week followed by a +10%+ week.
+  4) STRUCTURE: current week's close is above the WEEKLY 50-period
+     SMA (a moving average of weekly closes, ~1 year of history —
+     not the usual daily SMA50).
+
+  📋 DATA SOURCING
+  Only 1 download per ticker: daily bars (~700 days, ~7 years —
+  needed to build 50+ weekly bars for a stable weekly SMA50),
+  resampled to weekly ('W') — no separate network calls needed.
+
+  📋 OUTPUT (reasonable defaults — not explicitly requested)
+  Entry_Price = the current week's CLOSE
+  Stop_Loss   = the previous week's LOW
+  Curr_Week / Prev_Week = the two weekly periods compared (YYYY-MM-DD)
+
+  📋 SCORE (0-100)
+  Reversal size beyond 2x (0-35) + current week's gain
+  magnitude (0-25) + distance price sits above the weekly SMA50
+  (0-20) + base points for clearing every gate (20)
+
+  💡 BEST SETUPS
+  Score > 70                     large reversal, strong weekly gain,
+                                  well above weekly SMA50
+  Reversal_x > 3                    the green week vastly overshot
+                                     the prior red week's decline
+  Above_WeeklySMA50_% high            genuinely strong long-term position
+
+  ⚙️  TUNE IF 0 RESULTS (see the FUNNEL above to see which step is
+  actually the bottleneck before guessing)
+  reversal_multiplier            2.0 → 1.5   (require a smaller reversal)
+  weekly_sma_period               50 → 30    (shorter weekly SMA)
+  min_price                         2 → 1
+  min_avg_volume                80000 → 50000
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
