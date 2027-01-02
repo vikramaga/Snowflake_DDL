@@ -1,0 +1,360 @@
+
+1 Failed download:
+['AAPL']: OperationalError('database is locked')
+✅  Dependencies installed
+✅  yfinance 1.9.0  |  numpy 2.4.6  |  [Script/CI]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EMAIL CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ GMAIL_USER  : vikr***.com
+  ✅ GMAIL_PASS  : ****************  (16 chars)
+  ✅ EMAIL_TO    : vikramaga24@gmail.com
+  ✅ Email will be sent after scan
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 1  DATA CHECK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ MSFT: $457.31  EMA20=$460.92  SMA50=$489.45  SMA150=$nan  Stack:❌  2026-12-31
+  ✅ NVDA: $134.85  EMA20=$139.77  SMA50=$160.82  SMA150=$nan  Stack:❌  2026-12-31
+  ✅ AAPL: $337.33  EMA20=$341.64  SMA50=$345.54  SMA150=$nan  Stack:❌  2026-12-31
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 2  DIAGNOSTIC (10 sample stocks)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Downloaded 10/10
+
+  SYM            P    P1        RETEST    EMA20X   SCORE  RESULT
+  ────────────────────────────────────────────────────────────
+  AAPL    $ 337.33     ✅     no retest         —       —  ❌
+  MSFT    $ 457.31     ❌     no retest         —       —  ❌
+  NVDA    $ 134.85     ❌     no retest         —       —  ❌
+  AMD     $ 466.37     ❌     no retest         —       —  ❌
+  PLTR    $ 210.54     ✅     no retest         —       —  ❌
+  META    $ 703.13     ✅     no retest         —       —  ❌
+  CRWD    $ 269.57     ✅     no retest         —       —  ❌
+  AVGO    $ 386.85     ❌     no retest         —       —  ❌
+  DDOG    $ 200.73     ❌     no retest         —       —  ❌
+  MU      $ 680.03     ❌     no retest         —       —  ❌
+
+  Pattern:
+    P1  Bull structure  : SMA50 > SMA150, price > SMA150
+    P2  Retest          : candle LOW touched SMA50 or SMA150
+                          within ±3.0% in last 30 bars
+    P3  EMA20 cross     : Bar[-2] close < EMA20  AND  Bar[-1] close >= EMA20
+                          cross must happen AFTER the retest
+
+  Tune if mostly ❌:
+    retest_touch_pct    3.0 → 5    (wider retest zone)
+    retest_lookback     30 → 40   (look further back)
+    cross_lookback      5 → 10   (wider cross window)
+    rsi_min             35 → 25
+    max_close_below_sma150_pct 1.5 → 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 3  FETCH TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ nasdaqlisted      : +3131 → 3131
+  ✅ otherlisted       : +2240 → 5371
+  ⚠️  NASDAQ API: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)
+  ✅ Static fallback   : +  10 → 5381
+
+  🎯 Total: 5381 tickers
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 4  SCANNING 5381 TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Scanning:   0%|          | 0/5381 [00:00<?, ?stk/s]Scanning:   0%|          | 1/5381 [00:01<2:35:01,  1.73s/stk]Scanning:   1%|          | 51/5381 [00:05<07:56, 11.18stk/s] Scanning:   2%|▏         | 101/5381 [00:08<06:58, 12.63stk/s]Scanning:   3%|▎         | 151/5381 [00:12<06:29, 13.42stk/s]Scanning:   4%|▎         | 201/5381 [00:15<06:11, 13.94stk/s]Scanning:   5%|▍         | 251/5381 [00:18<05:58, 14.30stk/s]Scanning:   6%|▌         | 301/5381 [00:22<05:51, 14.45stk/s]Scanning:   7%|▋         | 351/5381 [00:25<05:51, 14.31stk/s]Scanning:   7%|▋         | 401/5381 [00:29<05:49, 14.24stk/s]Scanning:   8%|▊         | 451/5381 [00:32<05:42, 14.41stk/s]Scanning:   9%|▉         | 501/5381 [00:36<05:37, 14.45stk/s]Scanning:  10%|█         | 551/5381 [00:39<05:40, 14.17stk/s]Scanning:  11%|█         | 601/5381 [00:43<05:34, 14.27stk/s]Scanning:  12%|█▏        | 651/5381 [00:46<05:24, 14.58stk/s]Scanning:  13%|█▎        | 701/5381 [00:50<05:29, 14.22stk/s]Scanning:  14%|█▍        | 751/5381 [00:53<05:24, 14.29stk/s]Scanning:  15%|█▍        | 801/5381 [00:57<05:18, 14.36stk/s]Scanning:  16%|█▌        | 851/5381 [01:00<05:18, 14.24stk/s]$CBO: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$CBX: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+
+2 Failed downloads:
+['CBO', 'CBX']: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$CBO: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$CBO: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$CBX: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$CBX: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+Scanning:  17%|█▋        | 901/5381 [01:04<05:16, 14.15stk/s]Scanning:  18%|█▊        | 951/5381 [01:07<05:11, 14.23stk/s]Scanning:  19%|█▊        | 1001/5381 [01:11<05:05, 14.32stk/s]Scanning:  20%|█▉        | 1051/5381 [01:14<05:01, 14.35stk/s]Scanning:  20%|██        | 1101/5381 [01:18<04:57, 14.38stk/s]Scanning:  21%|██▏       | 1151/5381 [01:21<04:55, 14.32stk/s]$CTEST: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+
+1 Failed download:
+['CTEST']: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$CTEST: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$CTEST: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+Scanning:  22%|██▏       | 1201/5381 [01:25<04:52, 14.27stk/s]Scanning:  23%|██▎       | 1251/5381 [01:28<04:47, 14.36stk/s]Scanning:  24%|██▍       | 1301/5381 [01:32<04:49, 14.09stk/s]Scanning:  25%|██▌       | 1351/5381 [01:35<04:42, 14.26stk/s]Scanning:  26%|██▌       | 1401/5381 [01:39<04:39, 14.25stk/s]Scanning:  27%|██▋       | 1451/5381 [01:42<04:35, 14.28stk/s]Scanning:  28%|██▊       | 1501/5381 [01:46<04:30, 14.35stk/s]Scanning:  29%|██▉       | 1551/5381 [01:49<04:24, 14.49stk/s]Scanning:  30%|██▉       | 1601/5381 [01:52<04:18, 14.60stk/s]Scanning:  31%|███       | 1651/5381 [01:56<04:18, 14.45stk/s]Scanning:  32%|███▏      | 1701/5381 [02:00<04:18, 14.22stk/s]Scanning:  33%|███▎      | 1751/5381 [02:03<04:14, 14.25stk/s]Scanning:  33%|███▎      | 1801/5381 [02:07<04:14, 14.05stk/s]Scanning:  34%|███▍      | 1851/5381 [02:10<04:06, 14.31stk/s]Scanning:  35%|███▌      | 1901/5381 [02:14<04:01, 14.44stk/s]Scanning:  36%|███▋      | 1951/5381 [02:17<03:57, 14.47stk/s]Scanning:  37%|███▋      | 2001/5381 [02:20<03:55, 14.34stk/s]Scanning:  38%|███▊      | 2051/5381 [02:24<03:53, 14.23stk/s]Scanning:  39%|███▉      | 2101/5381 [02:28<03:49, 14.30stk/s]Scanning:  40%|███▉      | 2151/5381 [02:31<03:44, 14.41stk/s]Scanning:  41%|████      | 2201/5381 [02:34<03:39, 14.46stk/s]Scanning:  42%|████▏     | 2251/5381 [02:38<03:36, 14.48stk/s]Scanning:  43%|████▎     | 2301/5381 [02:41<03:34, 14.35stk/s]Scanning:  44%|████▎     | 2351/5381 [02:45<03:31, 14.29stk/s]$IGZ: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+
+1 Failed download:
+['IGZ']: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$IGZ: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$IGZ: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+Scanning:  45%|████▍     | 2401/5381 [02:48<03:27, 14.38stk/s]Scanning:  46%|████▌     | 2451/5381 [02:52<03:18, 14.73stk/s]Scanning:  46%|████▋     | 2501/5381 [02:55<03:17, 14.57stk/s]Scanning:  47%|████▋     | 2551/5381 [02:58<03:14, 14.56stk/s]Scanning:  48%|████▊     | 2601/5381 [03:02<03:10, 14.63stk/s]Scanning:  49%|████▉     | 2651/5381 [03:05<03:06, 14.66stk/s]Scanning:  50%|█████     | 2701/5381 [03:09<03:00, 14.81stk/s]Scanning:  51%|█████     | 2751/5381 [03:12<02:59, 14.65stk/s]Scanning:  52%|█████▏    | 2801/5381 [03:15<02:55, 14.71stk/s]Scanning:  53%|█████▎    | 2851/5381 [03:19<02:52, 14.66stk/s]Scanning:  54%|█████▍    | 2901/5381 [03:22<02:51, 14.45stk/s]Scanning:  55%|█████▍    | 2951/5381 [03:26<02:46, 14.56stk/s]Scanning:  56%|█████▌    | 3001/5381 [03:29<02:47, 14.25stk/s]Scanning:  57%|█████▋    | 3051/5381 [03:33<02:42, 14.34stk/s]Scanning:  58%|█████▊    | 3101/5381 [03:36<02:37, 14.48stk/s]Scanning:  59%|█████▊    | 3151/5381 [03:40<02:35, 14.39stk/s]Scanning:  59%|█████▉    | 3201/5381 [03:43<02:33, 14.23stk/s]Scanning:  60%|██████    | 3251/5381 [03:47<02:28, 14.35stk/s]Scanning:  61%|██████▏   | 3301/5381 [03:50<02:23, 14.53stk/s]Scanning:  62%|██████▏   | 3351/5381 [03:54<02:18, 14.68stk/s]Scanning:  63%|██████▎   | 3401/5381 [03:57<02:15, 14.57stk/s]Scanning:  64%|██████▍   | 3451/5381 [04:00<02:11, 14.71stk/s]Scanning:  65%|██████▌   | 3501/5381 [04:04<02:09, 14.53stk/s]Scanning:  66%|██████▌   | 3551/5381 [04:07<02:06, 14.50stk/s]Scanning:  67%|██████▋   | 3601/5381 [04:11<02:02, 14.51stk/s]Scanning:  68%|██████▊   | 3651/5381 [04:14<02:00, 14.41stk/s]Scanning:  69%|██████▉   | 3701/5381 [04:18<01:56, 14.37stk/s]Scanning:  70%|██████▉   | 3751/5381 [04:21<01:54, 14.26stk/s]Scanning:  71%|███████   | 3801/5381 [04:25<01:50, 14.36stk/s]Scanning:  72%|███████▏  | 3851/5381 [04:28<01:46, 14.38stk/s]Scanning:  72%|███████▏  | 3901/5381 [04:32<01:42, 14.42stk/s]Scanning:  73%|███████▎  | 3951/5381 [04:35<01:38, 14.46stk/s]Scanning:  74%|███████▍  | 4001/5381 [04:38<01:34, 14.67stk/s]Scanning:  75%|███████▌  | 4051/5381 [04:42<01:30, 14.72stk/s]Scanning:  76%|███████▌  | 4101/5381 [04:45<01:26, 14.71stk/s]Scanning:  77%|███████▋  | 4151/5381 [04:49<01:25, 14.39stk/s]Scanning:  78%|███████▊  | 4201/5381 [04:52<01:21, 14.43stk/s]Scanning:  79%|███████▉  | 4251/5381 [04:56<01:19, 14.25stk/s]Scanning:  80%|███████▉  | 4301/5381 [04:59<01:14, 14.52stk/s]Scanning:  81%|████████  | 4351/5381 [05:03<01:10, 14.63stk/s]Scanning:  82%|████████▏ | 4401/5381 [05:06<01:06, 14.71stk/s]Scanning:  83%|████████▎ | 4451/5381 [05:09<01:03, 14.62stk/s]Scanning:  84%|████████▎ | 4501/5381 [05:13<00:59, 14.74stk/s]Scanning:  85%|████████▍ | 4551/5381 [05:16<00:56, 14.63stk/s]Scanning:  86%|████████▌ | 4601/5381 [05:20<00:53, 14.58stk/s]Scanning:  86%|████████▋ | 4651/5381 [05:23<00:50, 14.59stk/s]Scanning:  87%|████████▋ | 4701/5381 [05:26<00:46, 14.69stk/s]Scanning:  88%|████████▊ | 4751/5381 [05:30<00:42, 14.71stk/s]Scanning:  89%|████████▉ | 4801/5381 [05:34<00:40, 14.27stk/s]Scanning:  90%|█████████ | 4851/5381 [05:37<00:36, 14.48stk/s]Scanning:  91%|█████████ | 4901/5381 [05:41<00:33, 14.26stk/s]Scanning:  92%|█████████▏| 4951/5381 [05:44<00:30, 14.25stk/s]Scanning:  93%|█████████▎| 5001/5381 [05:47<00:26, 14.36stk/s]Scanning:  94%|█████████▍| 5047/5381 [05:48<00:16, 19.78stk/s]Scanning:  94%|█████████▍| 5062/5381 [05:51<00:22, 14.09stk/s]Scanning:  95%|█████████▍| 5101/5381 [05:54<00:21, 13.04stk/s]Scanning:  96%|█████████▌| 5151/5381 [05:58<00:17, 13.50stk/s]Scanning:  97%|█████████▋| 5201/5381 [06:02<00:13, 13.61stk/s]Scanning:  98%|█████████▊| 5251/5381 [06:05<00:09, 14.20stk/s]$ZBZZT: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZAZZT: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+$ZCZZT: possibly delisted; no timezone found
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+$ZEXIT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+
+5 Failed downloads:
+['ZBZZT', 'ZAZZT']: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+['ZCZZT', 'ZEXIT', 'ZIEXT']: possibly delisted; no timezone found
+$ZAZZT: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZAZZT: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZBZZT: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZBZZT: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZCZZT: possibly delisted; no timezone found
+$ZCZZT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+Scanning:  99%|█████████▊| 5301/5381 [06:08<00:05, 13.99stk/s]$ZXIET: possibly delisted; no timezone found
+$ZVV: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZTEST: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+
+3 Failed downloads:
+['ZXIET']: possibly delisted; no timezone found
+['ZVV', 'ZTEST']: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZTEST: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZTEST: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZVV: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZVV: possibly delisted; no price data found  (1d 2026-03-08 -> 2027-01-02)
+$ZXIET: possibly delisted; no timezone found
+$ZXIET: possibly delisted; no timezone found
+Scanning:  99%|█████████▉| 5351/5381 [06:12<00:02, 14.41stk/s]Scanning: 100%|██████████| 5381/5381 [06:13<00:00, 14.40stk/s]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📊  LIVE MATCHES  —  SMA50/SMA150 Retest + EMA20 Cross
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker    Price       Score    Retest_Level     Retest_Both   Retest_Bar_Date  Retest_Depth_%  Bars_Retest_to_Cross  EMA20_Cross_Date  Bars_Since_Cross  Cross_Vol_x   EMA20      SMA50      SMA150     Dist_EMA20_%  RSI   
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ACB       $4.11       37       SMA50 + SMA150   ✅             2026-12-14       16.73%         8                     2026-12-24        4                 3.24×         $4.07      $4.27      $3.73      +0.90%        50.4  
+  ALLE      $180.20     48       SMA50            —             2026-12-15       0.01%          9                     2026-12-29        2                 0.85×         $182.98    $185.07    $160.38    -1.52%        43.5  
+  ALRM      $64.59      49       SMA50            —             2026-12-21       2.19%          6                     2026-12-30        1                 0.92×         $65.30     $65.76     $57.05     -1.09%        46.3  
+  ATRC      $59.03      21       SMA50            —             2026-12-03       8.73%          17                    2026-12-29        2                 2.30×         $59.79     $58.91     $48.15     -1.28%        48.6  
+  BLMN      $10.12      39       SMA50 + SMA150   ✅             2026-12-15       5.16%          9                     2026-12-29        2                 0.83×         $10.43     $10.40     $9.43      -3.00%        46.1  
+  CMRC      $4.11       45       SMA50 + SMA150   ✅             2026-12-16       8.37%          6                     2026-12-24        4                 10.92×        $3.66      $3.51      $3.11      +12.23%       65.5  
+  ESTC      $80.67      48       SMA150           —             2026-11-20       1.52%          26                    2026-12-30        1                 0.91×         $80.23     $85.45     $78.97     +0.55%        49.4  
+  FA        $20.61      39       SMA50 + SMA150   ✅             2026-12-17       6.18%          7                     2026-12-29        2                 0.87×         $21.10     $21.47     $20.18     -2.33%        44.5  
+  FIGS      $20.69      13       SMA50            —             2026-11-20       9.29%          25                    2026-12-29        2                 0.90×         $21.89     $21.58     $15.78     -5.48%        42.3  
+  HAFN      $9.21       46       SMA50 + SMA150   ✅             2026-12-18       16.11%         6                     2026-12-29        2                 0.80×         $9.03      $9.41      $8.47      +1.97%        52.1  
+  MRNA      $255.01     22       SMA50            —             2026-11-20       7.90%          25                    2026-12-29        2                 0.92×         $243.40    $233.29    $151.59    +4.77%        56.8  
+  NABL      $5.39       45       SMA50            —             2026-11-20       1.79%          26                    2026-12-30        1                 1.29×         $5.29      $5.14      $4.39      +1.96%        54.3  
+  PRME      $4.06       31       SMA50 + SMA150   ✅             2026-11-20       6.64%          25                    2026-12-29        2                 1.04×         $4.15      $4.24      $3.62      -2.28%        48.0  
+  RNG       $71.60      20       SMA50            —             2026-11-20       14.67%         25                    2026-12-29        2                 0.81×         $71.27     $73.87     $63.52     +0.47%        50.0  
+  SG        $12.89      11       SMA50            —             2026-11-27       6.75%          20                    2026-12-28        3                 0.89×         $12.71     $12.27     $9.21      +1.45%        53.9  
+  SPEG      $10.80      68       SMA50 + SMA150   ✅             2026-11-18       0.44%          26                    2026-12-28        3                 10.75×        $10.58     $10.50     $10.39     +2.08%        70.6  
+  USEA      $3.46       55       SMA50 + SMA150   ✅             2026-11-19       2.33%          25                    2026-12-28        3                 1.52×         $3.19      $2.84      $2.58      +8.47%        62.7  
+  VAI       $2.54       33       SMA50            —             2026-11-13       3.73%          30                    2026-12-29        2                 10.92×        $2.88      $2.58      $2.00      -11.71%       45.7  
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SCAN COMPLETE | 5381 tickers | 5299 (98%) | ✅ 18 matches
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+  ║                                           SMA50/SMA150 Retest + EMA20 Cross   2027-01-02   18 matches                                         ║
+  ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+  ┌────────┬─────────┬───────┬────────────────┬────────────────┬──────────────────────┬──────────────────┬──────────────────┬──────────────┬──────┐
+  │ Ticker │  Price  │ Score │  Retest_Level  │ Retest_Depth_% │ Bars_Retest_to_Cross │ EMA20_Cross_Date │ Bars_Since_Cross │ Dist_EMA20_% │ RSI  │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  SPEG  │  $10.80 │   68  │ SMA50 + SMA150 │     0.44%      │          26          │    2026-12-28    │        3         │    +2.08%    │ 70.6 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  USEA  │  $3.46  │   55  │ SMA50 + SMA150 │     2.33%      │          25          │    2026-12-28    │        3         │    +8.47%    │ 62.7 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  ALRM  │  $64.59 │   49  │     SMA50      │     2.19%      │          6           │    2026-12-30    │        1         │    -1.09%    │ 46.3 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  ALLE  │ $180.20 │   48  │     SMA50      │     0.01%      │          9           │    2026-12-29    │        2         │    -1.52%    │ 43.5 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  ESTC  │  $80.67 │   48  │     SMA150     │     1.52%      │          26          │    2026-12-30    │        1         │    +0.55%    │ 49.4 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  HAFN  │  $9.21  │   46  │ SMA50 + SMA150 │     16.11%     │          6           │    2026-12-29    │        2         │    +1.97%    │ 52.1 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  CMRC  │  $4.11  │   45  │ SMA50 + SMA150 │     8.37%      │          6           │    2026-12-24    │        4         │   +12.23%    │ 65.5 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  NABL  │  $5.39  │   45  │     SMA50      │     1.79%      │          26          │    2026-12-30    │        1         │    +1.96%    │ 54.3 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  BLMN  │  $10.12 │   39  │ SMA50 + SMA150 │     5.16%      │          9           │    2026-12-29    │        2         │    -3.00%    │ 46.1 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │   FA   │  $20.61 │   39  │ SMA50 + SMA150 │     6.18%      │          7           │    2026-12-29    │        2         │    -2.33%    │ 44.5 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  ACB   │  $4.11  │   37  │ SMA50 + SMA150 │     16.73%     │          8           │    2026-12-24    │        4         │    +0.90%    │ 50.4 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  VAI   │  $2.54  │   33  │     SMA50      │     3.73%      │          30          │    2026-12-29    │        2         │   -11.71%    │ 45.7 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  PRME  │  $4.06  │   31  │ SMA50 + SMA150 │     6.64%      │          25          │    2026-12-29    │        2         │    -2.28%    │ 48.0 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  MRNA  │ $255.01 │   22  │     SMA50      │     7.90%      │          25          │    2026-12-29    │        2         │    +4.77%    │ 56.8 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+SPEG: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+VAI: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+SPEG: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+
+  │  ATRC  │  $59.03 │   21  │     SMA50      │     8.73%      │          17          │    2026-12-29    │        2         │    -1.28%    │ 48.6 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  RNG   │  $71.60 │   20  │     SMA50      │     14.67%     │          25          │    2026-12-29    │        2         │    +0.47%    │ 50.0 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │  FIGS  │  $20.69 │   13  │     SMA50      │     9.29%      │          25          │    2026-12-29    │        2         │    -5.48%    │ 42.3 │
+  ├────────┼─────────┼───────┼────────────────┼────────────────┼──────────────────────┼──────────────────┼──────────────────┼──────────────┼──────┤
+  │   SG   │  $12.89 │   11  │     SMA50      │     6.75%      │          20          │    2026-12-28    │        3         │    +1.45%    │ 53.9 │
+  └────────┴─────────┴───────┴────────────────┴────────────────┴──────────────────────┴──────────────────┴──────────────────┴──────────────┴──────┘
+
+  COLUMN KEY
+  ──────────────────────────────────────────────────────
+  Retest_Level       which SMA was retested
+  Retest_Depth_%     0% = exact touch, lower = better
+  Bars_Retest_Cross  bars between retest and EMA20 cross
+  Bars_Since_Cross   0 = cross happened today
+  Dist_EMA20_%       how far price is above EMA20 now
+  ──────────────────────────────────────────────────────
+  🏅 Best 10: ranking 18 qualified stocks (trend, catalyst, value) ...
+  🏅 stop rules: 10 of 10 stops widened to 2.5 ATR  [stop_rules_20270101.csv]
+  🏅 Best 10 → /home/runner/work/Snowflake_DDL/Snowflake_DDL/best10_smaretest_20270102_0730.csv  (296s)
+     #1  NABL        56  (trend 35, catalyst 6, value 15)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #2  ALLE        52  (trend 35, catalyst 10, value 7)  above SMA200, SMA50 rising, SMA200 turning up, positive news, beat last EPS
+     #3  FA          52  (trend 35, catalyst 10, value 7)  above SMA200, SMA50 rising, SMA200 turning up, positive news, beat last EPS
+     #4  ATRC        52  (trend 35, catalyst 6, value 11)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #5  SPEG        50  (trend 35, catalyst 0, value 15)  above SMA200, SMA50 rising, SMA200 turning up
+     #6  SG          49  (trend 35, catalyst 6, value 8)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #7  BLMN        48  (trend 35, catalyst 6, value 7)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #8  ALRM        47  (trend 30, catalyst 10, value 7)  above SMA200, SMA50 rising, SMA200 rising, positive news, beat last EPS
+     #9  USEA        44  (trend 35, catalyst 6, value 3)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #10 MRNA        44  (trend 30, catalyst 10, value 4)  above SMA200, SMA50 rising, SMA200 rising, positive news, beat last EPS
+
+  💾 CSV → /home/runner/work/Snowflake_DDL/Snowflake_DDL/sma_retest_ema20_cross_20270102_0725.csv
+  📋 TradingView → /home/runner/work/Snowflake_DDL/Snowflake_DDL/tv_sma_retest_20270102_0725.txt
+[Email] Sending to vikramaga24@gmail.com  (18 results)...
+[Email] 📎 Attached: sma_retest_ema20_cross_20270102_0725.csv (2,554 bytes)
+[Email] Connecting to smtp.gmail.com:465 ...
+  🏅 Best 10 added to the email (html text)
+[Email] ✅  Sent successfully to: vikramaga24@gmail.com
+[Email]    Subject: 📊 SMA Retest+EMA20 — 18 signals  (🏆9 🥈1 🥉9) — 2027-01-02
+  (CI: files in workspace, email sent)
+  📊 Chart → /home/runner/work/Snowflake_DDL/Snowflake_DDL/sma_retest_ema20_chart_20270102_0725.png
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📋 PATTERN EXPLAINED
+
+  P1  BULL STRUCTURE  (prerequisite)
+      SMA50 > SMA150  (uptrend confirmed)
+      Price > SMA150  (above long-term support)
+      = Stock was in a healthy uptrend before the pullback
+
+  P2  RETEST  (the pullback)
+      Price pulled back and candle LOW touched:
+        SMA50 (🔵 blue)  — medium-term support
+        SMA150 (🩷 pink)  — long-term support
+        OR BOTH (🏆 strongest setup)
+      Support held — no significant close below SMA150
+      = Buyers defended the key level
+
+  P3  EMA20 CROSS  (the entry signal)
+      Bar[-2] close < EMA20   ← was below EMA20 yesterday
+      Bar[-1] close >= EMA20  ← crossed above EMA20 today
+      Cross happened AFTER the retest low
+      = Momentum returning — earliest confirmation
+
+  PRIORITY (highest to lowest):
+    🏆  SMA50 + SMA150 both retested = maximum support confluence
+    🔵  SMA50 retest = tighter pullback, often higher quality
+    🩷  SMA150 retest = deeper dip, bigger potential recovery
+
+  💡 BEST SETUPS
+  Retest_Both = ✅        both SMAs defended = very strong
+  Retest_Depth_% < 1%   almost exact touch = clean retest
+  Bars_Since_Cross = 0  cross happened today = fresh entry
+  Bars_Retest_to_Cross ≤ 5  quick recovery = strong momentum
+  RSI 45–65             healthy, not overbought
+
+  ⚙️  TUNE IF 0 RESULTS
+  retest_touch_pct           3 → 5
+  retest_lookback           30 → 40
+  cross_lookback             5 → 10
+  max_close_below_sma150_pct 1.5 → 3
+  rsi_min                   35 → 25
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+

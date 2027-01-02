@@ -1,0 +1,319 @@
+✅  Dependencies installed
+✅  yfinance 1.9.0  |  numpy 2.4.6  |  [Script/CI]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EMAIL CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ GMAIL_USER  : vikr***.com
+  ✅ GMAIL_PASS  : ****************  (16 chars)
+  ✅ EMAIL_TO    : vikramaga24@gmail.com
+  ✅ Email will be sent after scan
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 1  DATA CHECK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ AAPL: daily 379 bars ($337.33, 2026-12-31)
+  ✅ MSFT: daily 379 bars ($457.31, 2026-12-31)
+  ✅ NVDA: daily 379 bars ($134.85, 2026-12-31)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 2  FETCH TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ nasdaqlisted      : +3131 → 3131
+  ✅ otherlisted       : +2240 → 5371
+  ⚠️  NASDAQ API: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=25)
+  ✅ Static fallback   : +  22 → 5393
+
+  🎯 Total: 5393 tickers
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STEP 3  SCANNING 5393 TICKERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Fetching daily bars (single download per ticker)
+  Signal: JMA < Close <= JMA+8%, JMA > EMA21, JMA > SMA50, Vol > prior day & > 1.5x 20d avg, risk <= 12%
+
+Daily fetch:   0%|          | 0/5393 [00:00<?]Daily fetch:   1%|          | 50/5393 [00:01<03:13]Daily fetch:   2%|▏         | 100/5393 [00:05<04:46]Daily fetch:   3%|▎         | 150/5393 [00:07<04:49]Daily fetch:   4%|▎         | 200/5393 [00:11<05:10]Daily fetch:   5%|▍         | 250/5393 [00:14<05:07]Daily fetch:   6%|▌         | 300/5393 [00:17<05:03]Daily fetch:   6%|▋         | 350/5393 [00:20<05:06]Daily fetch:   7%|▋         | 400/5393 [00:23<05:10]Daily fetch:   8%|▊         | 450/5393 [00:26<05:04]Daily fetch:   9%|▉         | 500/5393 [00:29<05:05]Daily fetch:  10%|█         | 550/5393 [00:33<05:06]Daily fetch:  11%|█         | 600/5393 [00:36<05:02]Daily fetch:  12%|█▏        | 650/5393 [00:39<04:59]Daily fetch:  13%|█▎        | 700/5393 [00:42<04:58]Daily fetch:  14%|█▍        | 750/5393 [00:45<04:55]Daily fetch:  15%|█▍        | 800/5393 [00:49<04:55]Daily fetch:  16%|█▌        | 850/5393 [00:52<04:46]Daily fetch:  17%|█▋        | 900/5393 [00:55<04:42]$CBX: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$CBO: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+
+2 Failed downloads:
+['CBX', 'CBO']: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$CBO: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$CBO: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$CBX: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$CBX: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+Daily fetch:  18%|█▊        | 950/5393 [00:58<04:39]$CFLT: possibly delisted; no timezone found
+
+1 Failed download:
+['CFLT']: possibly delisted; no timezone found
+$CFLT: possibly delisted; no timezone found
+$CFLT: possibly delisted; no timezone found
+Daily fetch:  19%|█▊        | 1000/5393 [01:01<04:45]Daily fetch:  19%|█▉        | 1050/5393 [01:04<04:35]Daily fetch:  20%|██        | 1100/5393 [01:07<04:27]Daily fetch:  21%|██▏       | 1150/5393 [01:10<04:19]Daily fetch:  22%|██▏       | 1200/5393 [01:13<04:15]$CTEST: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+
+1 Failed download:
+['CTEST']: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$CTEST: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$CTEST: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+Daily fetch:  23%|██▎       | 1250/5393 [01:17<04:16]Daily fetch:  24%|██▍       | 1300/5393 [01:20<04:15]Daily fetch:  25%|██▌       | 1350/5393 [01:23<04:10]Daily fetch:  26%|██▌       | 1400/5393 [01:26<04:08]Daily fetch:  27%|██▋       | 1450/5393 [01:29<04:03]Daily fetch:  28%|██▊       | 1500/5393 [01:32<03:58]Daily fetch:  29%|██▊       | 1550/5393 [01:35<03:52]Daily fetch:  30%|██▉       | 1600/5393 [01:38<03:56]Daily fetch:  31%|███       | 1650/5393 [01:41<03:54]Daily fetch:  32%|███▏      | 1700/5393 [01:45<03:50]$EXAS: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+
+1 Failed download:
+['EXAS']: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$EXAS: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$EXAS: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+Daily fetch:  32%|███▏      | 1750/5393 [01:48<03:55]Daily fetch:  33%|███▎      | 1800/5393 [01:51<03:55]Daily fetch:  34%|███▍      | 1850/5393 [01:54<03:47]Daily fetch:  35%|███▌      | 1900/5393 [01:58<03:43]Daily fetch:  36%|███▌      | 1950/5393 [02:01<03:40]Daily fetch:  37%|███▋      | 2000/5393 [02:04<03:42]Daily fetch:  38%|███▊      | 2050/5393 [02:07<03:37]Daily fetch:  39%|███▉      | 2100/5393 [02:11<03:37]Daily fetch:  40%|███▉      | 2150/5393 [02:14<03:27]Daily fetch:  41%|████      | 2200/5393 [02:17<03:20]Daily fetch:  42%|████▏     | 2250/5393 [02:20<03:18]Daily fetch:  43%|████▎     | 2300/5393 [02:23<03:13]Daily fetch:  44%|████▎     | 2350/5393 [02:26<03:10]Daily fetch:  45%|████▍     | 2400/5393 [02:30<03:10]$IGZ: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+
+1 Failed download:
+['IGZ']: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$IGZ: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$IGZ: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+Daily fetch:  45%|████▌     | 2450/5393 [02:33<03:05]Daily fetch:  46%|████▋     | 2500/5393 [02:36<02:59]Daily fetch:  47%|████▋     | 2550/5393 [02:39<02:59]Daily fetch:  48%|████▊     | 2600/5393 [02:42<02:55]Daily fetch:  49%|████▉     | 2650/5393 [02:45<02:53]Daily fetch:  50%|█████     | 2700/5393 [02:48<02:46]Daily fetch:  51%|█████     | 2750/5393 [02:51<02:44]Daily fetch:  52%|█████▏    | 2800/5393 [02:55<02:43]Daily fetch:  53%|█████▎    | 2850/5393 [02:58<02:37]Daily fetch:  54%|█████▍    | 2900/5393 [03:00<02:32]Daily fetch:  55%|█████▍    | 2950/5393 [03:04<02:30]Daily fetch:  56%|█████▌    | 3000/5393 [03:07<02:29]Daily fetch:  57%|█████▋    | 3050/5393 [03:10<02:25]Daily fetch:  57%|█████▋    | 3100/5393 [03:13<02:25]Daily fetch:  58%|█████▊    | 3150/5393 [03:16<02:21]Daily fetch:  59%|█████▉    | 3200/5393 [03:20<02:21]Daily fetch:  60%|██████    | 3250/5393 [03:23<02:20]Daily fetch:  61%|██████    | 3300/5393 [03:26<02:16]Daily fetch:  62%|██████▏   | 3350/5393 [03:29<02:11]Daily fetch:  63%|██████▎   | 3400/5393 [03:32<02:05]Daily fetch:  64%|██████▍   | 3450/5393 [03:36<02:04]Daily fetch:  65%|██████▍   | 3500/5393 [03:39<01:59]Daily fetch:  66%|██████▌   | 3550/5393 [03:42<02:01]Daily fetch:  67%|██████▋   | 3600/5393 [03:45<01:54]Daily fetch:  68%|██████▊   | 3650/5393 [03:48<01:49]Daily fetch:  69%|██████▊   | 3700/5393 [03:52<01:47]Daily fetch:  70%|██████▉   | 3750/5393 [03:55<01:42]Daily fetch:  70%|███████   | 3800/5393 [03:58<01:40]Daily fetch:  71%|███████▏  | 3850/5393 [04:01<01:35]Daily fetch:  72%|███████▏  | 3900/5393 [04:04<01:32]$PSTG: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+
+1 Failed download:
+['PSTG']: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$PSTG: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$PSTG: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+Daily fetch:  73%|███████▎  | 3950/5393 [04:07<01:31]Daily fetch:  74%|███████▍  | 4000/5393 [04:11<01:30]Daily fetch:  75%|███████▌  | 4050/5393 [04:14<01:25]Daily fetch:  76%|███████▌  | 4100/5393 [04:17<01:19]Daily fetch:  77%|███████▋  | 4150/5393 [04:20<01:16]Daily fetch:  78%|███████▊  | 4200/5393 [04:23<01:16]Daily fetch:  79%|███████▉  | 4250/5393 [04:26<01:13]Daily fetch:  80%|███████▉  | 4300/5393 [04:30<01:11]Daily fetch:  81%|████████  | 4350/5393 [04:33<01:07]Daily fetch:  82%|████████▏ | 4400/5393 [04:36<01:04]$SMAR: possibly delisted; no timezone found
+
+1 Failed download:
+['SMAR']: possibly delisted; no timezone found
+$SMAR: possibly delisted; no timezone found
+$SMAR: possibly delisted; no timezone found
+Daily fetch:  83%|████████▎ | 4450/5393 [04:39<00:59]Daily fetch:  83%|████████▎ | 4500/5393 [04:42<00:56]Daily fetch:  84%|████████▍ | 4550/5393 [04:45<00:52]Daily fetch:  85%|████████▌ | 4600/5393 [04:48<00:49]Daily fetch:  86%|████████▌ | 4650/5393 [04:52<00:46]Daily fetch:  87%|████████▋ | 4700/5393 [04:54<00:42]Daily fetch:  88%|████████▊ | 4750/5393 [04:57<00:39]Daily fetch:  89%|████████▉ | 4800/5393 [05:00<00:35]Daily fetch:  90%|████████▉ | 4850/5393 [05:04<00:34]Daily fetch:  91%|█████████ | 4900/5393 [05:07<00:30]Daily fetch:  92%|█████████▏| 4950/5393 [05:10<00:27]Daily fetch:  93%|█████████▎| 5000/5393 [05:13<00:24]Daily fetch:  94%|█████████▎| 5050/5393 [05:16<00:21]Daily fetch:  95%|█████████▍| 5100/5393 [05:19<00:18]Daily fetch:  95%|█████████▌| 5150/5393 [05:22<00:14]Daily fetch:  96%|█████████▋| 5200/5393 [05:25<00:12]Daily fetch:  97%|█████████▋| 5250/5393 [05:29<00:09]Daily fetch:  98%|█████████▊| 5300/5393 [05:32<00:06]$ZCZZT: possibly delisted; no timezone found
+$ZAZZT: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+
+3 Failed downloads:
+['ZCZZT']: possibly delisted; no timezone found
+['ZAZZT', 'ZBZZT']: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZAZZT: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZBZZT: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZCZZT: possibly delisted; no timezone found
+$ZCZZT: possibly delisted; no timezone found
+Daily fetch:  99%|█████████▉| 5350/5393 [05:36<00:02]$ZTEST: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZXIET: possibly delisted; no timezone found
+$ZVV: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZIEXT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+
+5 Failed downloads:
+['ZTEST', 'ZVV']: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+['ZXIET', 'ZIEXT', 'ZEXIT']: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZEXIT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZIEXT: possibly delisted; no timezone found
+$ZTEST: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZTEST: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZVV: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZVV: possibly delisted; no price data found  (1d 2025-07-01 -> 2027-01-02)
+$ZXIET: possibly delisted; no timezone found
+$ZXIET: possibly delisted; no timezone found
+Daily fetch: 100%|██████████| 5393/5393 [05:39<00:00]Daily fetch: 100%|██████████| 5393/5393 [05:41<00:00]
+
+  Daily data : 5038/5393 tickers
+
+Checking pattern:   0%|          | 0/5038 [00:00<?, ?stk/s]Checking pattern:   1%|▏         | 65/5038 [00:00<00:07, 640.12stk/s]Checking pattern:   3%|▎         | 151/5038 [00:00<00:06, 766.49stk/s]Checking pattern:   5%|▍         | 228/5038 [00:00<00:06, 762.42stk/s]Checking pattern:   6%|▌         | 305/5038 [00:00<00:07, 675.08stk/s]Checking pattern:   7%|▋         | 374/5038 [00:00<00:06, 672.84stk/s]Checking pattern:   9%|▉         | 445/5038 [00:00<00:06, 683.66stk/s]Checking pattern:  10%|█         | 514/5038 [00:00<00:07, 644.40stk/s]Checking pattern:  12%|█▏        | 593/5038 [00:00<00:06, 687.00stk/s]Checking pattern:  13%|█▎        | 663/5038 [00:00<00:06, 684.89stk/s]Checking pattern:  15%|█▍        | 750/5038 [00:01<00:05, 738.70stk/s]Checking pattern:  16%|█▋        | 825/5038 [00:01<00:06, 678.82stk/s]Checking pattern:  18%|█▊        | 895/5038 [00:01<00:06, 656.76stk/s]Checking pattern:  19%|█▉        | 973/5038 [00:01<00:05, 689.20stk/s]Checking pattern:  21%|██        | 1043/5038 [00:01<00:05, 689.24stk/s]Checking pattern:  22%|██▏       | 1113/5038 [00:01<00:06, 639.89stk/s]Checking pattern:  23%|██▎       | 1179/5038 [00:01<00:06, 639.92stk/s]Checking pattern:  25%|██▍       | 1244/5038 [00:01<00:06, 631.35stk/s]Checking pattern:  26%|██▌       | 1309/5038 [00:01<00:05, 636.55stk/s]Checking pattern:  27%|██▋       | 1379/5038 [00:02<00:05, 649.37stk/s]Checking pattern:  29%|██▊       | 1448/5038 [00:02<00:05, 660.84stk/s]Checking pattern:  30%|███       | 1526/5038 [00:02<00:05, 694.07stk/s]Checking pattern:  32%|███▏      | 1601/5038 [00:02<00:04, 708.66stk/s]Checking pattern:  33%|███▎      | 1673/5038 [00:02<00:04, 688.71stk/s]Checking pattern:  35%|███▍      | 1743/5038 [00:02<00:04, 681.06stk/s]Checking pattern:  36%|███▌      | 1812/5038 [00:02<00:04, 647.80stk/s]Checking pattern:  37%|███▋      | 1886/5038 [00:02<00:04, 668.24stk/s]Checking pattern:  39%|███▉      | 1957/5038 [00:02<00:04, 675.74stk/s]Checking pattern:  41%|████      | 2046/5038 [00:02<00:04, 735.82stk/s]Checking pattern:  42%|████▏     | 2120/5038 [00:03<00:03, 730.38stk/s]Checking pattern:  44%|████▎     | 2194/5038 [00:03<00:04, 647.32stk/s]Checking pattern:  45%|████▍     | 2267/5038 [00:03<00:04, 664.21stk/s]Checking pattern:  47%|████▋     | 2353/5038 [00:03<00:03, 716.22stk/s]Checking pattern:  48%|████▊     | 2427/5038 [00:03<00:03, 697.62stk/s]Checking pattern:  50%|████▉     | 2503/5038 [00:03<00:03, 713.49stk/s]Checking pattern:  51%|█████     | 2576/5038 [00:03<00:03, 671.17stk/s]Checking pattern:  53%|█████▎    | 2652/5038 [00:03<00:03, 689.80stk/s]Checking pattern:  54%|█████▍    | 2722/5038 [00:04<00:03, 670.41stk/s]Checking pattern:  55%|█████▌    | 2790/5038 [00:04<00:03, 663.47stk/s]Checking pattern:  57%|█████▋    | 2864/5038 [00:04<00:03, 679.95stk/s]Checking pattern:  58%|█████▊    | 2936/5038 [00:04<00:03, 685.94stk/s]Checking pattern:  60%|█████▉    | 3005/5038 [00:04<00:03, 648.78stk/s]Checking pattern:  61%|██████▏   | 3095/5038 [00:04<00:02, 717.89stk/s]Checking pattern:  63%|██████▎   | 3181/5038 [00:04<00:02, 756.89stk/s]Checking pattern:  65%|██████▍   | 3258/5038 [00:04<00:02, 724.90stk/s]Checking pattern:  66%|██████▋   | 3339/5038 [00:04<00:02, 742.62stk/s]Checking pattern:  68%|██████▊   | 3426/5038 [00:04<00:02, 775.51stk/s]Checking pattern:  70%|██████▉   | 3505/5038 [00:05<00:02, 729.17stk/s]Checking pattern:  71%|███████   | 3579/5038 [00:05<00:02, 697.90stk/s]Checking pattern:  72%|███████▏  | 3651/5038 [00:05<00:01, 699.32stk/s]Checking pattern:  74%|███████▍  | 3724/5038 [00:05<00:01, 702.40stk/s]Checking pattern:  76%|███████▌  | 3814/5038 [00:05<00:01, 755.80stk/s]Checking pattern:  77%|███████▋  | 3891/5038 [00:05<00:01, 732.95stk/s]Checking pattern:  79%|███████▊  | 3965/5038 [00:05<00:01, 708.26stk/s]Checking pattern:  80%|████████  | 4041/5038 [00:05<00:01, 717.00stk/s]Checking pattern:  82%|████████▏ | 4114/5038 [00:05<00:01, 678.23stk/s]Checking pattern:  83%|████████▎ | 4183/5038 [00:06<00:01, 670.25stk/s]Checking pattern:  84%|████████▍ | 4252/5038 [00:06<00:01, 671.66stk/s]Checking pattern:  86%|████████▌ | 4327/5038 [00:06<00:01, 689.71stk/s]Checking pattern:  87%|████████▋ | 4397/5038 [00:06<00:00, 659.44stk/s]Checking pattern:  89%|████████▊ | 4464/5038 [00:06<00:00, 632.25stk/s]Checking pattern:  90%|████████▉ | 4528/5038 [00:06<00:00, 629.78stk/s]Checking pattern:  91%|█████████ | 4592/5038 [00:06<00:00, 629.30stk/s]Checking pattern:  93%|█████████▎| 4661/5038 [00:06<00:00, 643.25stk/s]Checking pattern:  94%|█████████▍| 4731/5038 [00:06<00:00, 655.22stk/s]Checking pattern:  95%|█████████▌| 4800/5038 [00:07<00:00, 661.27stk/s]Checking pattern:  97%|█████████▋| 4867/5038 [00:07<00:00, 632.78stk/s]Checking pattern:  98%|█████████▊| 4931/5038 [00:07<00:00, 622.13stk/s]Checking pattern: 100%|█████████▉| 5030/5038 [00:07<00:00, 726.72stk/s]Checking pattern: 100%|██████████| 5038/5038 [00:07<00:00, 685.89stk/s]
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+SPEG: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+FSSL: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+EVT: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+UTF: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+MMD: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+TBB: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+FSSL: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+SPEG: No earnings dates found, symbol may be delisted
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📊  LIVE MATCHES  —  each stock printed the moment it passes all 7 conditions
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker    Price       Score    Entry_Price   Stop_Loss    Above_JMA_%   Vol_Ratio   Signal_Date  
+  ─────────────────────────────────────────────────────────────────────────────────────────────
+  APPN      $58.13      63       $58.58        $52.64       1.9           2.27        2026-12-30   
+  AVAH      $12.84      71       $13.51        $12.28       1.5           3.27        2026-12-29   
+  BWIN      $32.47      38       $32.44        $32.17       0.3           2.08        2026-12-30   
+  CAE       $29.31      49       $29.85        $28.20       0.4           1.46        2026-12-30   
+  CVX       $215.87     50       $215.87       $190.45      0.9           2.69        2026-12-31   
+  ET        $19.38      46       $19.47        $18.21       0.1           2.63        2026-12-29   
+  EVT       $26.68      33       $26.98        $25.12       0.2           1.13        2026-12-30   
+  FSSL      $11.73      34       $11.73        $10.99       0.6           1.07        2026-12-31   
+  HLIT      $10.70      72       $11.29        $10.04       0.0           5.52        2026-12-29   
+  HXL       $80.80      44       $82.50        $76.59       0.8           1.25        2026-12-30   
+  IONQ      $32.49      62       $32.49        $28.87       1.0           1.62        2026-12-31   
+  MMD       $13.90      43       $13.94        $13.33       0.7           2.23        2026-12-30   
+  PRCH      $23.71      75       $24.08        $21.73       2.2           3.01        2026-12-29   
+  RSKD      $10.77      68       $10.88        $10.05       0.6           2.04        2026-12-30   
+  SMA       $37.94      39       $39.46        $37.61       0.7           1.93        2026-12-29   
+  SPEG      $10.80      61       $10.95        $10.45       3.2           19.43       2026-12-30   
+  TBB       $18.45      47       $18.45        $17.45       1.7           1.85        2026-12-31   
+  UTF       $25.54      53       $26.02        $23.61       2.9           2.44        2026-12-30   
+  WEN       $10.20      74       $10.20        $9.22        3.4           1.78        2026-12-31   
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SCAN COMPLETE
+  Tickers scanned : 5393
+  Daily data      : 5038
+  ✅ Matches       : 19
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🔍 FUNNEL — ticker-days (last 3 bars per liquid ticker)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Ticker-days checked                  : 6858
+  Step 1 — Close > JMA                 : 2013
+  Step 2 — + not > 8% above JMA     : 1987
+  Step 3 — + JMA > EMA21               : 982
+  Step 4 — + JMA > SMA50               : 770
+  Step 5 — + Volume > prior day        : 429
+  Step 6 — + Volume > 1.5x 20d avg     : 34
+  Step 7 — + Risk <= 12%              : 20  (= full pattern)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ticker  Price  Score  Entry_Price  Stop_Loss  Above_JMA_%  JMA_vs_SMA50_%  Vol_Ratio Signal_Date
+  PRCH  23.71     75        24.08      21.73          2.2            10.8       3.01  2026-12-29
+   WEN  10.20     74        10.20       9.22          3.4            14.9       1.78  2026-12-31
+  HLIT  10.70     72        11.29      10.04          0.0             7.9       5.52  2026-12-29
+  AVAH  12.84     71        13.51      12.28          1.5             5.5       3.27  2026-12-29
+  RSKD  10.77     68        10.88      10.05          0.6            10.5       2.04  2026-12-30
+  APPN  58.13     63        58.58      52.64          1.9             6.9       2.27  2026-12-30
+  IONQ  32.49     62        32.49      28.87          1.0             7.6       1.62  2026-12-31
+  SPEG  10.80     61        10.95      10.45          3.2             1.1      19.43  2026-12-30
+   UTF  25.54     53        26.02      23.61          2.9             0.1       2.44  2026-12-30
+   CVX 215.87     50       215.87     190.45          0.9             0.5       2.69  2026-12-31
+   CAE  29.31     49        29.85      28.20          0.4             6.9       1.46  2026-12-30
+   TBB  18.45     47        18.45      17.45          1.7             1.2       1.85  2026-12-31
+    ET  19.38     46        19.47      18.21          0.1             0.8       2.63  2026-12-29
+   HXL  80.80     44        82.50      76.59          0.8             3.4       1.25  2026-12-30
+   MMD  13.90     43        13.94      13.33          0.7             0.8       2.23  2026-12-30
+   SMA  37.94     39        39.46      37.61          0.7             2.4       1.93  2026-12-29
+  BWIN  32.47     38        32.44      32.17          0.3             0.6       2.08  2026-12-30
+  FSSL  11.73     34        11.73      10.99          0.6             1.5       1.07  2026-12-31
+   EVT  26.68     33        26.98      25.12          0.2             1.3       1.13  2026-12-30
+  💰 Position sizing: max loss $40 per trade — 19 sized, 0 with Quantity 0 (stop wider than the max loss per share, or no valid stop)
+  🏅 Best 10: ranking 19 qualified stocks (trend, catalyst, value) ...
+  🏅 stop rules: 7 of 10 stops widened to 2.5 ATR  [stop_rules_20270101.csv]
+  🏅 Best 10 → /home/runner/work/Snowflake_DDL/Snowflake_DDL/best10_daily_price_jma_ema21_sma50_volume_v1_20270102_0708.csv  (309s)
+     #1  BWIN        62  (trend 35, catalyst 12, value 15)  above SMA200, SMA50 rising, SMA200 turning up, contract/order news
+     #2  FSSL        62  (trend 35, catalyst 12, value 15)  above SMA200, SMA50 rising, SMA200 turning up, contract/order news
+     #3  CAE         60  (trend 35, catalyst 10, value 15)  above SMA200, SMA50 rising, SMA200 turning up, positive news, beat last EPS
+     #4  AVAH        56  (trend 35, catalyst 6, value 15)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #5  APPN        53  (trend 35, catalyst 10, value 8)  above SMA200, SMA50 rising, SMA200 turning up, positive news, beat last EPS
+     #6  SPEG        50  (trend 35, catalyst 0, value 15)  above SMA200, SMA50 rising, SMA200 turning up
+     #7  WEN         48  (trend 35, catalyst 10, value 3)  above SMA200, SMA50 rising, SMA200 turning up, positive news, beat last EPS
+     #8  SMA         47  (trend 30, catalyst 10, value 7)  above SMA200, SMA50 rising, SMA200 rising, positive news, beat last EPS
+     #9  PRCH        45  (trend 35, catalyst 6, value 4)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+     #10 RSKD        45  (trend 35, catalyst 6, value 4)  above SMA200, SMA50 rising, SMA200 turning up, beat last EPS
+
+  💾 CSV → /home/runner/work/Snowflake_DDL/Snowflake_DDL/daily_price_jma_ema21_sma50_volume_20270102_0703.csv
+  📋 TradingView → /home/runner/work/Snowflake_DDL/Snowflake_DDL/tv_daily_price_jma_ema21_sma50_volume_20270102_0703.txt
+[Email] Sending to vikramaga24@gmail.com  (19 results)...
+[Email] 📎 Attached: daily_price_jma_ema21_sma50_volume_20270102_0703.csv (3,887 bytes)
+[Email] Connecting to smtp.gmail.com:465 ...
+  🏅 Best 10 added to the email (html text)
+[Email] ✅  Sent successfully to: vikramaga24@gmail.com
+[Email]    Subject: 📈 Daily Price>JMA>EMA21/SMA50 + Vol — 19 signals — 2027-01-02
+  (CI: files in workspace, email sent)
+  📊 Chart → /home/runner/work/Snowflake_DDL/Snowflake_DDL/daily_price_jma_ema21_sma50_volume_chart_20270102_0703.png
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📋 SIGNAL (all required, same daily bar)
+  1) Close > JMA(13, phase 40)
+  2) Close no more than 8% above JMA (not extended)
+  3) JMA > EMA(21)
+  4) JMA > SMA(50)
+  5) Volume > previous day's volume
+  6) Volume > 1.5 x 20-day average volume
+  7) Risk to stop (prior 10-bar low) <= 12%
+  Universe: price >= $10, 20d avg volume >= 100k
+  Last signal_lookback_days bars are checked; most recent hit reported.
+
+  📋 SCORE (0-100): base 15 + JMA/EMA21 gap + JMA/SMA50 gap + price
+  above JMA + volume vs prior day + volume vs 20d avg + low risk + freshness
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
